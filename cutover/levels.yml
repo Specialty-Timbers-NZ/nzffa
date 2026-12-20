@@ -1,0 +1,45 @@
+# STNZ's levels, add-ons and subscription groups, as the membership
+# manager's records (Legacy::StnzLevels). Prices are read from the old site
+# at cutover, so they're what STNZ prepared; no member has paid them yet.
+#
+#   from_setting: an old Radiant setting holding the price in whole dollars
+
+levels:
+  # Keys are the values of the old subscriptions' business_size. The
+  # subscriptions inherited from NZFFA have none, so members choose a level
+  # when they first subscribe.
+  - key: small
+    name: Business size levy small
+    description: { decide: Who the small level is for. }
+    annual_price: { from_setting: stnz.business_size_small_levy }
+    current_account_code: 4-1400
+    advance_account_code: 2-3350
+  - key: medium
+    name: Business size levy medium
+    description: { decide: Who the medium level is for. }
+    annual_price: { from_setting: stnz.business_size_medium_levy }
+    current_account_code: 4-1402
+    advance_account_code: 2-3350
+  - key: large
+    name: Business size levy large
+    description: { decide: Who the large level is for. }
+    annual_price: { from_setting: stnz.business_size_large_levy }
+    current_account_code: 4-1403
+    advance_account_code: 2-3350
+  # The account codes are the ones the old code had; check they exist in
+  # STNZ's Xero.
+
+add_ons:
+  - key: admin
+    name: Admin levy
+    annual_price: { from_setting: stnz.admin_levy }
+    required: true
+    waived_for_life_members: true
+    current_account_code: { decide: "The old code had no working account for the admin levy. Its Xero account." }
+    advance_account_code: { decide: Its account when paid in advance. }
+
+subscription_groups:
+  marketplace:
+    group_id: { from_setting: stnz.fft_marketplace_group_id }
+    annual_levy: { from_setting: stnz.full_member_marketplace_levy }
+    account_codes: the group's "Xero account codes" field (current, then advance)

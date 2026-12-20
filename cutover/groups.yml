@@ -1,0 +1,30 @@
+# STNZ's reader group tree on the Rails 8 site. Make these moves only at
+# cutover, on the new site.
+
+members_group: { from_setting: stnz.full_membership_group_id }
+
+move_below_members:
+  - group: { from_setting: stnz.fft_marketplace_group_id }
+    note: The marketplace, now a subscription group with its own levy.
+
+create:
+  - name: Member roles
+    setting: membership.roles_group_id
+    move_below:
+      - { from_setting: stnz.councillors_group_id }
+      - { from_setting: stnz.presidents_group_id }
+      - { from_setting: stnz.treasurers_group_id }
+      - { from_setting: stnz.newsletter_editors_group_id }
+    note: Only if STNZ uses these officer groups (checks.sql counts their readers). Secretaries keep their own setting.
+
+stay_outside_members:
+  - { from_setting: stnz.past_members_group_id }
+  - { from_setting: stnz.non_renewed_members_group_id }
+  - { from_setting: stnz.resigned_members_group_id }
+  - { from_setting: stnz.fft_newsletter_group_id }
+
+no_longer_used:
+  - { from_setting: stnz.non_renewed_fft_members_group_id }
+    # Dean, 2026-12-15: lapsed marketplace members are treated like any lapsed member.
+  - { from_setting: stnz.st_group_id }
+    # Not read by STNZ's code; check what it holds before removing.

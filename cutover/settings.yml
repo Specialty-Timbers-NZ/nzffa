@@ -1,0 +1,150 @@
+# Specialty Timbers NZ's Radiant settings on the Rails 8 site.
+#
+# Every key is a setting the Rails 8 gems read. Each has exactly one of:
+#   value:   set it to this
+#   from:    copy this setting from the old site's config table at cutover
+#   decide:  a question to settle with STNZ before cutover (then becomes value:)
+#   default: true, to keep the gem's default (written here so nothing is missed)
+# and optionally note: why.
+#
+# STNZ hasn't levied any member yet: its member database was inherited from
+# NZFFA. Its own business details were never put in the old code (the
+# donation receipt still showed NZFFA's), so most of them are to decide.
+
+# --- The organisation -------------------------------------------------------
+membership.name:
+  decide: The organisation's full legal name, as on invoices.
+membership.short_name:
+  value: STNZ
+  note: The old marketplace emails said "NZST Marketplace"; decide which STNZ uses.
+membership.website:
+  value: https://www.specialtytimbers.nz
+membership.contact_email:
+  value: admin@specialtytimbers.nz
+membership.sender_email:
+  value: admin@specialtytimbers.nz
+  note: Every old STNZ email came from admin@. A no-reply address could be set up instead.
+membership.reply_to_email:
+  value: admin@specialtytimbers.nz
+membership.back_office_emails:
+  value: admin@specialtytimbers.nz
+membership.postal_address:
+  decide: STNZ's postal address for invoices and receipts.
+membership.phone:
+  decide: STNZ's phone number, or blank.
+membership.fax:
+  value: ""
+membership.tax_label:
+  value: "GST#"
+membership.tax_number:
+  decide: STNZ's GST number, if registered (the old receipt showed NZFFA's 13-843-503).
+membership.charity_statement:
+  decide: Only if STNZ is a registered charity and takes donations; otherwise blank.
+membership.logo_url:
+  decide: The logo for printed forms and emails.
+membership.currency:
+  default: true
+membership.member_id_label:
+  decide: What STNZ calls members' numbers (the inherited column is NZFFA's membership id).
+
+# --- Groups -----------------------------------------------------------------
+membership.secretary_group_id:
+  from: stnz.secretarys_group_id
+membership.roles_group_id:
+  decide: Create a "Member roles" group if STNZ has officer groups (groups.yml), and set its id; else blank.
+membership.members_group_id:
+  from: stnz.full_membership_group_id
+  note: STNZ's code still put every active member in the "full membership" group.
+membership.newsletter_group_id:
+  decide: STNZ's opt-in newsletter group (its UpdateReaderNewsletterPreferences had one newsletter).
+membership.non_members_group_id:
+  decide: A group for registered readers who haven't joined, or blank.
+membership.past_members_group_id:
+  from: stnz.past_members_group_id
+membership.non_renewed_members_group_id:
+  from: stnz.non_renewed_members_group_id
+membership.resigned_group_id:
+  from: stnz.resigned_members_group_id
+membership.group_roles:
+  value: ""
+  note: STNZ has no branches, so no branch admin roles.
+
+# --- Pricing ----------------------------------------------------------------
+membership.special_cases:
+  decide: Which of NZFFA's inherited codes (107, 101, 111, 102, 204, 900, 110) STNZ keeps, with its own names. Count them first (checks.sql).
+membership.pricing.life_member_codes:
+  decide: STNZ's life member codes, if any.
+membership.pricing.main_group_levy_waived_codes:
+  value: ""
+membership.pricing.group_levies_waived_codes:
+  value: ""
+membership.surcharge_percent:
+  decide: The old code charged 2.3% on every card payment. Check against STNZ's card fees and NZ surcharge law at cutover.
+membership.surcharge_account_code:
+  value: 6-1180
+  note: The old code's account; check it exists in STNZ's Xero.
+membership.financial_year_end:
+  default: true
+
+# --- Features ---------------------------------------------------------------
+membership.features.levels?:
+  value: "true"
+  note: Business sizes small, medium and large (levels.yml).
+membership.features.main_group?:
+  value: "false"
+membership.main_group_label:
+  default: true
+membership.subscription_groups.tracking_category:
+  decide: The Xero tracking category for the marketplace levy, if STNZ uses tracking.
+membership.features.subscription_on_details?:
+  default: true
+membership.after_signup_path:
+  value: ""
+  note: Blank sends new readers to their details page, as STNZ's old page did.
+membership.features.magazine?:
+  value: "false"
+membership.magazine.name:
+  default: true
+membership.magazine.member_pricing:
+  default: true
+membership.magazine.member_price:
+  value: ""
+membership.magazine.member_account_code:
+  value: ""
+membership.magazine.member_advance_account_code:
+  value: ""
+membership.magazine.free_for_life_members?:
+  default: true
+membership.magazine.without_membership?:
+  default: true
+membership.features.donations?:
+  value: "false"
+  note: STNZ's production branch removed the research fund.
+membership.donations.fund_name:
+  value: ""
+membership.donations.account_code:
+  value: ""
+membership.donations.signatory:
+  value: ""
+membership.donations.signature_url:
+  value: ""
+
+# --- Reports and email ------------------------------------------------------
+membership.reports.group_columns:
+  value: ""
+membership.reports.newsletter_group_id:
+  value: ""
+membership.reports.newsletter_target_group_ids:
+  value: ""
+membership.placeholder_email_domain:
+  decide: The inherited readers' placeholder addresses are 1234@nzffa.org.nz. Keep nzffa.org.nz so they're still recognised, or convert them (checks.sql counts them).
+
+# --- Xero -------------------------------------------------------------------
+membership.xero.invoices_since:
+  decide: STNZ has sent no member invoices; set it to the cutover date so no inherited NZFFA order goes to STNZ's Xero.
+
+# --- Other gems -------------------------------------------------------------
+marketplace.member_group_ids:
+  from: stnz.fft_marketplace_group_id
+reader.layout:
+  decide: The layout the old site used for reader forms.
