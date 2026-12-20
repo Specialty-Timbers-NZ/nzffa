@@ -80,7 +80,9 @@ manager's engine has them).
      `subscription_groups` row (levels.yml), then remove the two columns.
 3. Apply `groups.yml` on the new site only.
 4. Apply `settings.yml` and `levels.yml`.
-5. Carry over the site's own locale texts from `config/locales/en.yml`
+5. Copy `locales/en.yml` here into the new site's `config/locales/` (the
+   membership pages' own wording). Carry over the site's own locale texts
+   from `config/locales/en.yml`
    (password_reset_instructions, dashboard.introduction, is_free_and_quick,
    forgotten_password, nickname_or_email "Email address",
    form_notes.account.*). Model labels and messages now go under

@@ -1,0 +1,10 @@
+# Specialty Timbers NZ's own wording for the membership manager's pages,
+# replacing the gem's defaults (radiant_membership_manager's
+# config/locales). Copy into the new site's config/locales/ at cutover;
+# add to it as more pages are ported.
+en:
+  radiant_membership_manager:
+    registration:
+      # The old registration page's wording. The gem's default names the
+      # organisation by membership.name, which is to decide.
+      intro: "Registration with Specialty Timbers NZ is free. Once registered you will be signed up to our free e-newsletter. You'll also be able to join."
