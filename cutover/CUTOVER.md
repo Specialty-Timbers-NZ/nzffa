@@ -57,6 +57,8 @@ manager's engine has them).
 - Rails credentials (never in this repository):
   - `windcave:` REST API username and key
   - `xero:` the Xero app's client id and secret
+  - `active_record_encryption:` keys for the Xero tokens
+    (`bin/rails db:encryption:init`)
 
 ## 3. Cutover
 
@@ -66,6 +68,16 @@ manager's engine has them).
    checked and replaced with bcrypt at each reader's next sign-in, so send
    **no** password reset email. `business_size` becomes the level;
    `belongs_to_fft` becomes membership of the marketplace group.
+   The membership manager's migration keeps the old tables and rows and
+   adds generic columns; the import then fills them and removes the old
+   ones:
+   - readers: `nzffa_membership_id` → `membership_id`.
+   - subscriptions: `business_size` → `level` (its value is the level's
+     key); `belong_to_fft` → a `group_subscriptions` row for the
+     marketplace group where it isn't there already. Then remove those
+     columns, and `membership_type` and `term`.
+   - groups: the marketplace group's `annual_levy` and `account_codes` → a
+     `subscription_groups` row (levels.yml), then remove the two columns.
 3. Apply `groups.yml` on the new site only.
 4. Apply `settings.yml` and `levels.yml`.
 5. Carry over the site's own locale texts from `config/locales/en.yml`
