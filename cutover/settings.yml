@@ -34,6 +34,13 @@ membership.phone:
   decide: STNZ's phone number, or blank.
 membership.fax:
   value: ""
+membership.tax_name:
+  default: GST
+membership.bank_account:
+  decide: >-
+    STNZ's bank account for direct credit on printed invoices, or blank for
+    no direct-credit line. The old print showed NZFFA's account
+    (06 0501 0145507 00), inherited from NZFFA's code.
 membership.tax_label:
   value: "GST#"
 membership.tax_number:
@@ -72,6 +79,9 @@ membership.group_roles:
 # --- Pricing ----------------------------------------------------------------
 membership.special_cases:
   decide: Which of NZFFA's inherited codes (107, 101, 111, 102, 204, 900, 110) STNZ keeps, with its own names. Count them first (checks.sql).
+membership.pricing.complimentary_magazine_codes:
+  value: ""
+  note: STNZ has no magazine.
 membership.pricing.life_member_codes:
   decide: STNZ's life member codes, if any.
 membership.pricing.main_group_levy_waived_codes:
@@ -103,6 +113,12 @@ membership.after_signup_path:
     The address of page 1284 on the new site, where STNZ's old registration
     page sent new readers (its MembershipController::AFTER_SIGNUP_PATH), or
     blank to send them to their details page.
+membership.print_notes:
+  decide: >-
+    Notes printed on a renewal for special cases, as "code = note" lines, or
+    blank. The old print had NZFFA's notes (direct debit 204, branch and
+    NZFFA life members 101/111/107, PF Olsen 110); keep only those for the
+    codes STNZ keeps (membership.special_cases), in STNZ's wording.
 membership.help_path:
   decide: >-
     The address of page 4307 on the new site, which STNZ's old subscription

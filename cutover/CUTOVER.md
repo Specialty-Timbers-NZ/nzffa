@@ -88,7 +88,12 @@ manager's engine has them).
    form_notes.account.*). Model labels and messages now go under
    `activerecord.attributes."radiant_reader/reader"` and the like, not
    `reader`.
-6. Set `reader.layout`.
+6. In the site's `/css/subscription-form.css` stylesheet page, which the
+   printed invoice and renewal form load, rename the classes
+   `nzffa-logo-box` → `logo-box`, `nzffa-logo` → `logo`,
+   `nzffa-address` → `org-address` and `nzffa-contact-details` →
+   `org-contact-details`.
+7. Set `reader.layout`.
 
 ## 4. After cutover
 
