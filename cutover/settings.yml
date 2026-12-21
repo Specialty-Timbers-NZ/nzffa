@@ -125,6 +125,12 @@ membership.print_notes:
     blank. The old print had NZFFA's notes (direct debit 204, branch and
     NZFFA life members 101/111/107, PF Olsen 110); keep only those for the
     codes STNZ keeps (membership.special_cases), in STNZ's wording.
+membership.marketplace_listing_path:
+  value: /adverts/edit_company_listing
+  note: >-
+    The old success page's "Please update your Farm Forestry Timbers
+    Marketplace Listing" link. Change it if the marketplace gem's listing
+    page gets another address.
 membership.help_path:
   decide: >-
     The address of page 4307 on the new site, which STNZ's old subscription

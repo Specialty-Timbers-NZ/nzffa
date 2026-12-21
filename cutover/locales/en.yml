@@ -16,3 +16,6 @@ en:
       # The old subscription page's wording.
       in_group: "Listing in %{group} Marketplace?"
       level: "Forest Area:"
+    orders:
+      # The old page after paying online.
+      update_listing: "Please update your %{group} Marketplace Listing"
