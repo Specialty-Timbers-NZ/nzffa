@@ -41,6 +41,9 @@ membership.bank_account:
     STNZ's bank account for direct credit on printed invoices, or blank for
     no direct-credit line. The old print showed NZFFA's account
     (06 0501 0145507 00), inherited from NZFFA's code.
+membership.direct_credit_note:
+  default: "For Direct Crediting - Account No. %{account} - give your %{member_id_label} and name for reference:"
+  note: Used only when STNZ sets a bank account.
 membership.tax_label:
   value: "GST#"
 membership.tax_number:
