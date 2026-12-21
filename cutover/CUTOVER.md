@@ -46,16 +46,19 @@ manager's engine has them).
      groups of the pages above them; the old site went by each page's own
      groups. List the pages below restricted ones and check them with STNZ.
 3. Ask Windcave for REST API credentials (replacing PxPay 1.0), and confirm
-   the UAT host, Basic auth and session states. Test on staging against UAT.
+   the UAT host, Basic auth and session states. Test on staging with
+   `windcave.test_mode?` on (Windcave's test host, no card charged).
 
 ## 2. The server
 
 - Install libvips for readers' photos (`apt install libvips42`, or
   `libvips42t64` on newer Ubuntu).
+- The site's Gemfile includes `radiant_windcave` (the payment provider
+  extension); `settings.yml` chooses it in `membership.payment_provider`.
 - Choose where uploads live (`config/storage.yml`): local disk on one
   server, or a cloud service.
 - Rails credentials (never in this repository):
-  - `windcave:` REST API username and key
+  - `windcave:` REST API `username` and `api_key`
   - `xero:` the Xero app's client id and secret
   - `active_record_encryption:` keys for the Xero tokens
     (`bin/rails db:encryption:init`)

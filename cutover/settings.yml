@@ -41,6 +41,9 @@ membership.bank_account:
     STNZ's bank account for direct credit on printed invoices, or blank for
     no direct-credit line. The old print showed NZFFA's account
     (06 0501 0145507 00), inherited from NZFFA's code.
+membership.payment_provider:
+  value: windcave
+  note: The radiant_windcave extension (Windcave's REST API, replacing PxPay 1.0). Its own windcave.test_mode? stays off on the live site.
 membership.direct_credit_note:
   default: "For Direct Crediting - Account No. %{account} - give your %{member_id_label} and name for reference:"
   note: Used only when STNZ sets a bank account.
