@@ -177,11 +177,30 @@ membership.placeholder_email_domain:
   decide: The inherited readers' placeholder addresses are 1234@nzffa.org.nz. Keep nzffa.org.nz so they're still recognised, or convert them (checks.sql counts them).
 
 # --- Xero -------------------------------------------------------------------
+membership.xero.payment_methods:
+  decide: STNZ's Xero bank accounts and what each means, one per line, such as "1-1180 = Cheque". Any other counts as Credit Card.
 membership.xero.invoices_since:
   decide: STNZ has sent no member invoices; set it to the cutover date so no inherited NZFFA order goes to STNZ's Xero.
 
 # --- Other gems -------------------------------------------------------------
 marketplace.member_group_ids:
   from: stnz.fft_marketplace_group_id
+  note: With the id in stnz.st_group_id too, after a comma.
+marketplace.current_subscription?:
+  value: "false"
+  note: The old site asked only for the group.
+marketplace.layout:
+  value: fft
+  note: Named in the old code.
+marketplace.browse_menu?:
+  value: "false"
+  note: A snippet shows the site's own menu above the adverts.
+marketplace.members_path:
+  value: /members/membership
+  note: Where the old code sent members after they saved their company listing.
+marketplace.join_path:
+  decide: The page about joining, linked above the adverts for visitors. Blank leaves the link out.
+forum.name:
+  decide: What STNZ calls its forum. The live site says "NZFFA Archives", from the shared old code; blank gives "Forum".
 reader.layout:
   decide: The layout the old site used for reader forms.

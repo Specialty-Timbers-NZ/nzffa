@@ -51,7 +51,7 @@ manager's engine has them).
 
 ## 2. The server
 
-- Install libvips for readers' photos (`apt install libvips42`, or
+- Install libvips for readers' photos and forum pictures (`apt install libvips42`, or
   `libvips42t64` on newer Ubuntu).
 - The site's Gemfile includes `radiant_windcave` (the payment provider
   extension); `settings.yml` chooses it in `membership.payment_provider`.
@@ -97,6 +97,49 @@ manager's engine has them).
    `nzffa-address` → `org-address` and `nzffa-contact-details` →
    `org-contact-details`.
 7. Set `reader.layout`.
+8. The forum (gem `radiant_forum`):
+   - Copy and run its migration. The old tables and their rows stay.
+   - Copy the old server's `shared/post_attachments` folder across and run
+     `rake "radiant_forum:import_files[/path/to/post_attachments]"`. Look at
+     the files it lists as missing.
+   - The settings keep their old names. Set `forum.layout`, and check that
+     layout has `<r:forum_css />`, `<r:forum_js />` and `<r:content />`.
+   - **To decide:** what STNZ calls its forum (`forum.name` in
+     `settings.yml`). The live site says "NZFFA Archives", from the shared
+     old code.
+   - New: a category with groups can email its new posts to them. It's off
+     until ticked on the category's edit page. Links in the emails need
+     `site.host`, and the sender is `email.address`. Before ticking any, set
+     up a queue that keeps its jobs through a restart, such as Solid Queue:
+     Rails' default forgets emails it hasn't sent.
+   - Leave out the site's own `forums/show.html.haml`: the gem now shows a
+     category's description that way itself.
+9. Limited files (gem `radiant_downloads`, after the assets and reader gems).
+   The old site's downloads become assets:
+   - Count the rows of the old `downloads` table. If there are none, just
+     copy and run the gem's migration.
+   - Otherwise keep that table, and the `permissions` rows whose
+     `permitted_type` is "Download". Copy the old server's
+     `secure_downloads` folder to a private place, not `public`, and run
+     `rake "radiant_downloads:import_files[/path/to/secure_downloads]"`.
+     Look at the files it lists as missing. Old `/downloads/12` addresses
+     and the `r:download` tags keep working.
+   - The old nginx rule for `/secure_downloads/` isn't needed.
+   - New: whoever uploads a file can limit it to groups. It's open to anyone
+     unless they do, on a group's own pages too.
+10. The marketplace (gem `radiant_marketplace`, after the reader gem):
+    - Copy and run its migration. The old `adverts` table and its rows stay.
+    - Copy the old server's `public/attachments/images` folder across and
+      run `rake "radiant_marketplace:import_pictures[/path/to/images]"`.
+      Look at the pictures it lists as missing.
+    - The old site let two groups advertise, `stnz.fft_marketplace_group_id`
+      and `stnz.st_group_id`: put both ids in `marketplace.member_group_ids`,
+      separated by a comma. No current subscription is asked for, as before.
+    - In cron, `radiant:extensions:marketplace:email_warnings` becomes
+      `radiant_marketplace:email_warnings`, once a day. Its links need
+      `site.host`, and the sender is `email.address`.
+    - Pages with their own script for the old marketplace's select boxes or
+      search no longer need it.
 
 ## 4. After cutover
 
@@ -108,3 +151,8 @@ manager's engine has them).
 - Check the layouts from check 10: inside a nested layout, `r:layout`,
   `r:if_layout`, `r:unless_layout` and `r:body` now name the page's own
   layout. Haml layouts and parts aren't supported yet.
+- Files attached to posts in a forum with groups need signing in. Look at
+  the pages and messages from check 12, which use such files.
+- Pages using `r:forum:topics:latest`, `r:forum:topics:each` or
+  `r:forum:posts:each` (check 12) list public forums' topics only. If
+  `forum.public?` is off, they show nothing.
