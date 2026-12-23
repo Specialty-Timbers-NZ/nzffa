@@ -207,9 +207,9 @@ manager's engine has them).
       fail, so check the fix is in first. `r:search` is on them, and on pages
       1816 and 2921, and shows an error until it's taken out.
     - `r:find id="..."` no longer shows drafts. Page 8674, the poplar trials'
-      front page, stays a draft (Dean, 23 December 2026), and pages 8679, 8680
-      and 8699 take their heading and menu from its `extended` part. Move that
-      part to a snippet and use the snippet in all three.
+      front page, was one, and pages 8679, 8680 and 8699 take their heading
+      and menu from it. It's published on the live site since 23 December
+      2026, so check a fresh copy of the database has it published.
     - Page 8674 is limited to the Committee group (205) on the live site, so
       its 42 published pages, public until the move, are for the committee
       only after it. Tried on a copy: a visitor is sent to sign in, and a
