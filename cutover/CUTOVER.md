@@ -209,8 +209,11 @@ manager's engine has them).
     - `r:find id="..."` no longer shows drafts. Page 8674, the poplar trials'
       front page, stays a draft (Dean, 23 December 2026), and pages 8679, 8680
       and 8699 take their heading and menu from its `extended` part. Move that
-      part to a snippet and use the snippet in all three. A draft doesn't hide
-      the pages below it: 42 of them are published.
+      part to a snippet and use the snippet in all three.
+    - Page 8674 is limited to the Committee group (205) on the live site, so
+      its 42 published pages, public until the move, are for the committee
+      only after it. Tried on a copy: a visitor is sent to sign in, and a
+      member outside the committee is refused. Check it again after the move.
     - STNZ's only officer is the secretary. Take the president, treasurer,
       councillor and newsletter editor tags out of pages 1285, 4391 and 4700,
       and the admin help pages 4658, 5759 and 9015, or they show errors.
