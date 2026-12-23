@@ -81,6 +81,9 @@ membership.resigned_group_id:
 membership.group_roles:
   value: ""
   note: STNZ has no branches, so no branch admin roles.
+membership.group_lists:
+  value: ""
+  note: For r:branches and the like on pages. STNZ has no branches.
 
 # --- Pricing ----------------------------------------------------------------
 membership.special_cases:
@@ -200,6 +203,37 @@ marketplace.members_path:
   note: Where the old code sent members after they saved their company listing.
 marketplace.join_path:
   decide: The page about joining, linked above the adverts for visitors. Blank leaves the link out.
+conference.root_group_id:
+  decide: The first conference's group, once it's made (CUTOVER.md). Blank when there's no conference on.
+conference.ask_flight_info_for_pickup:
+  decide: Whether to ask for flight details of those who want picking up.
+conference.receipt_title:
+  value: ""
+  note: Blank uses "Conference registration receipt". It then says "Tax invoice" or "Invoice" by itself, by whether there's a tax number.
+conference.receipt_total_label:
+  value: ""
+  note: Blank uses "Total:". NZFFA's says "GST Inclusive Total:".
+conference.receipt_name:
+  value: ""
+  note: Blank uses STNZ's own details, from the membership settings, here and down to the tax number.
+conference.receipt_postal_address:
+  value: ""
+conference.receipt_phone:
+  value: ""
+conference.receipt_fax:
+  value: ""
+conference.receipt_email:
+  value: ""
+conference.receipt_website:
+  value: ""
+conference.receipt_tax_label:
+  value: ""
+conference.receipt_tax_number:
+  value: ""
+conference.receipt_label_hotel:
+  default: true
+conference.receipt_label_flight_pickup:
+  default: true
 forum.name:
   decide: What STNZ calls its forum. The live site says "NZFFA Archives", from the shared old code; blank gives "Forum".
 reader.layout:

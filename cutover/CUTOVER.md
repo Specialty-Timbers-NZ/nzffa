@@ -141,7 +141,30 @@ manager's engine has them).
     - Pages with their own script for the old marketplace's select boxes or
       search no longer need it.
 
-11. Snippets, stylesheets and page extras. All keep their old tables and
+11. The conference (gem `radiant_conference`, after the membership manager).
+    New for STNZ (Dean, 23 December 2026): the old site has no conference
+    tables or registrations to bring across.
+    - Copy and run its migration, which makes its tables.
+    - Make a reader group for the conference, at the top with no parent,
+      with the full price. Below it, a group for each day, and below each
+      day its options, such as field trips and dinners, with their prices.
+    - Make the conference page, the group's home page, with the registrars'
+      reader ids in its `registrar_access_reader_ids` field.
+    - Set the `conference.*` settings in `settings.yml`, with the group's id
+      in `conference.root_group_id`. Blank it between conferences.
+    - Invoices show `membership.tax_number` unless the conference has a
+      number of its own, and no tax number if both are blank.
+    - Try a registration paid online, and one by cheque, before opening it.
+12. Membership tags and the yearly reminder:
+    - In cron, `radiant:extensions:nzffa:subscription_email_warnings` (14
+      November) becomes `radiant_membership_manager:renewal_reminders:send`.
+      Run `...:list` first to see who would get it. The old
+      one called the organisation NZFFA; the new one uses
+      `membership.short_name`.
+    - `r:cache` (fragment_cacher), `r:config:setting` (settings) and the
+      ReaderPage type have no Rails 8 version yet. Check 15 shows whether
+      the site uses them.
+13. Snippets, stylesheets and page extras. All keep their old tables and
     columns, so the content is there as soon as the gems are; copy and run
     the migrations of those that have them.
     - `radiant_snippets`: nothing else to do.
