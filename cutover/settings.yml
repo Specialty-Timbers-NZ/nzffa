@@ -73,14 +73,20 @@ membership.newsletter_group_id:
 membership.non_members_group_id:
   decide: A group for registered readers who haven't joined, or blank.
 membership.past_members_group_id:
-  from: stnz.past_members_group_id
+  from: nzffa.past_members_group_id
+  note: The December 2026 export has it under nzffa, not stnz.
 membership.non_renewed_members_group_id:
-  from: stnz.non_renewed_members_group_id
+  from: nzffa.non_renewed_members_group_id
+  note: The December 2026 export has it under nzffa, not stnz.
 membership.resigned_group_id:
-  from: stnz.resigned_members_group_id
+  from: nzffa.resigned_members_group_id
+  note: The December 2026 export has it under nzffa, not stnz.
 membership.group_roles:
-  value: ""
-  note: STNZ has no branches, so no branch admin roles.
+  decide: >-
+    A line for each officer, such as "secretary = 514" (the Secretary group).
+    STNZ's pages use the tags for secretary, president, treasurer, councillor
+    and newsletter_editor, and each needs its line here or the page shows an
+    error. Which groups the other four have is to settle.
 membership.group_lists:
   value: ""
   note: For r:branches and the like on pages. STNZ has no branches.
@@ -234,6 +240,9 @@ conference.receipt_label_hotel:
   default: true
 conference.receipt_label_flight_pickup:
   default: true
+defaults.page.child_order:
+  value: position
+  note: The old site lists pages by position. Without this Radiant 8 lists them by publish date, and the menus change order.
 forum.name:
   decide: What STNZ calls its forum. The live site says "NZFFA Archives", from the shared old code; blank gives "Forum".
 reader.layout:

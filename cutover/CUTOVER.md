@@ -196,6 +196,22 @@ manager's engine has them).
       branch's pages need into the layout, or into a part of a page above
       that the layout shows with `r:content part="..." inherit="true"`.
 
+14. From the trial with STNZ's pages, 23 December 2026 (902 published pages;
+    899 rendered, and the other three expired in 2009):
+    - `r:cache` is in the layouts `main` and `fft_main`, so most pages show an
+      error until the tag exists or is taken out.
+    - Two SearchPage pages (2145, 2146) and a ReaderPage (9029) must be
+      changed to ordinary pages or removed first: while Radiant can't find a
+      page's type, the admin page tree and unknown addresses fail.
+      `r:search` is also on pages 1816 and 2921.
+    - `r:find id="..."` no longer shows drafts. The poplar trial pages take
+      their heading and menu from page 8674, a draft: publish it.
+    - The pages under Species (1088), and 42 other sets, share positions.
+      Radiant's migration numbers them by title; put them in order after.
+    - Dates now show New Zealand's day. The old site showed some a day early.
+    - Names of layouts and snippets differ in case ("FFT_main", "fft_main").
+      That works on MySQL and MariaDB, but not on SQLite or PostgreSQL.
+
 ## 4. After cutover
 
 - The office signs in to Xero once from the Xero admin page.
