@@ -166,8 +166,8 @@ manager's engine has them).
       Run `...:list` first to see who would get it. The old
       one called the organisation NZFFA; the new one uses
       `membership.short_name`.
-    - `r:cache` (fragment_cacher), `r:config:setting` (settings) and the
-      ReaderPage type have no Rails 8 version yet. Check 15 shows whether
+    - `r:config:setting` (settings) and the ReaderPage type have no Rails 8
+      version. Check 15 shows whether
       the site uses them.
 13. Snippets, stylesheets and page extras. All keep their old tables and
     columns, so the content is there as soon as the gems are; copy and run
@@ -198,17 +198,19 @@ manager's engine has them).
 
 14. From the trial with STNZ's pages, 23 December 2026 (902 published pages;
     899 rendered, and the other three expired in 2009):
-    - `r:cache` is in the layouts `main` and `fft_main`, so most pages show an
-      error until the tag exists or is taken out.
-    - Two SearchPage pages (2145, 2146) and a ReaderPage (9029) must be
-      changed to ordinary pages or removed first: while Radiant can't find a
-      page's type, the admin page tree and unknown addresses fail.
-      `r:search` is also on pages 1816 and 2921.
+    - `r:cache` is in the layouts `main` and `fft_main`, so the site needs
+      `radiant_fragment_cacher`. If it runs as more than one process, its
+      cache store must be one they share.
+    - Two SearchPage pages (2145, 2146) and a ReaderPage (9029) have types
+      with no Rails 8 version. With Radiant's fix for uninstalled types they
+      show as ordinary pages. Without it the page tree and unknown addresses
+      fail, so check the fix is in first. `r:search` is on them, and on pages
+      1816 and 2921, and shows an error until it's taken out.
     - `r:find id="..."` no longer shows drafts. The poplar trial pages take
       their heading and menu from page 8674, a draft: publish it.
     - `/css/2016-nzffa.css` is built from five other stylesheets with
-      `r:find id="..."`, which Radiant 8 refuses for stylesheets, so the site
-      loses its styling. That needs a change in Radiant first.
+      `r:find id="..."`, which needs Radiant's fix for finding stylesheets
+      by id. Without it the site loses its styling.
     - The pages under Species (1088), and 42 other sets, share positions.
       Radiant's migration numbers them by title; put them in order after.
     - Dates now show New Zealand's day. The old site showed some a day early.
