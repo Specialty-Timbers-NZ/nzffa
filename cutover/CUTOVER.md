@@ -63,6 +63,10 @@ manager's engine has them).
   - `active_record_encryption:` keys for the Xero tokens
     (`bin/rails db:encryption:init`)
 
+- Copy the old server's asset files. `paperclip.path` puts them in
+  `public/system/assets`, which Capistrano normally links to
+  `shared/system`; also check `shared/public/assets`.
+
 ## 3. Cutover
 
 1. Put the old site into maintenance and take the final database copy.
@@ -142,8 +146,9 @@ manager's engine has them).
       search no longer need it.
 
 11. The conference (gem `radiant_conference`, after the membership manager).
-    New for STNZ (Dean, 23 December 2026): the old site has no conference
-    tables or registrations to bring across.
+    New for STNZ (Dean, 23 December 2026). The old database does have a
+    `conference_subscriptions` table: count its rows, and check the gem's
+    migration runs with it there.
     - Copy and run its migration, which makes its tables.
     - Make a reader group for the conference, at the top with no parent,
       with the full price. Below it, a group for each day, and below each
