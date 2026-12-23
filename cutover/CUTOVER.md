@@ -206,6 +206,9 @@ manager's engine has them).
       `r:search` is also on pages 1816 and 2921.
     - `r:find id="..."` no longer shows drafts. The poplar trial pages take
       their heading and menu from page 8674, a draft: publish it.
+    - `/css/2016-nzffa.css` is built from five other stylesheets with
+      `r:find id="..."`, which Radiant 8 refuses for stylesheets, so the site
+      loses its styling. That needs a change in Radiant first.
     - The pages under Species (1088), and 42 other sets, share positions.
       Radiant's migration numbers them by title; put them in order after.
     - Dates now show New Zealand's day. The old site showed some a day early.
