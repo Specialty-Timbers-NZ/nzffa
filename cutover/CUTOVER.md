@@ -214,9 +214,12 @@ manager's engine has them).
       its 42 published pages, public until the move, are for the committee
       only after it. Tried on a copy: a visitor is sent to sign in, and a
       member outside the committee is refused. Check it again after the move.
-    - STNZ's only officer is the secretary. Take the president, treasurer,
-      councillor and newsletter editor tags out of pages 1285, 4391 and 4700,
-      and the admin help pages 4658, 5759 and 9015, or they show errors.
+    - The officer tags on page 1285, and in newsletters 4391 and 4700, stay.
+      They show the readers whose ids are in that page's fields
+      (`secretary_reader_id`, `president_reader_id`, `treasurer_reader_id`,
+      `councillor_reader_id`, `newsletter_editor_reader_id`), as the home page
+      of groups 229 and 515. Check the fields come across, with their names in
+      small letters, and that the page shows each officer.
     - Pages inherit their groups from the pages above, so pages under Members
       (1284) are members-only only if Members, or a page between, has a group.
       Members itself has none; Membership (1285) does. Settle whether the

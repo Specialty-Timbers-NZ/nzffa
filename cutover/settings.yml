@@ -82,11 +82,16 @@ membership.resigned_group_id:
   from: nzffa.resigned_members_group_id
   note: The December 2026 export has it under nzffa, not stnz.
 membership.group_roles:
-  value: "secretary = 514"
+  value: |
+    secretary = 514
+    president
+    treasurer
+    councillor
+    newsletter_editor
   note: >-
-    STNZ has a Secretary group and a Committee (205), but no president,
-    treasurer, councillor or newsletter editor (Dean, 23 December 2026).
-    Take those officers' tags out of the pages; see step 14.
+    STNZ's officers are named in fields on page 1285, the home page of the
+    Farm Forestry Timbers (229) and Specialty Timbers (515) groups, such as
+    president_reader_id. Only the secretary has a reader group.
 membership.group_lists:
   value: ""
   note: For r:branches and the like on pages. STNZ has no branches.
