@@ -206,8 +206,18 @@ manager's engine has them).
       show as ordinary pages. Without it the page tree and unknown addresses
       fail, so check the fix is in first. `r:search` is on them, and on pages
       1816 and 2921, and shows an error until it's taken out.
-    - `r:find id="..."` no longer shows drafts. The poplar trial pages take
-      their heading and menu from page 8674, a draft: publish it.
+    - `r:find id="..."` no longer shows drafts. Page 8674, the poplar trials'
+      front page, stays a draft (Dean, 23 December 2026), and pages 8679, 8680
+      and 8699 take their heading and menu from its `extended` part. Move that
+      part to a snippet and use the snippet in all three. A draft doesn't hide
+      the pages below it: 42 of them are published.
+    - STNZ's only officer is the secretary. Take the president, treasurer,
+      councillor and newsletter editor tags out of pages 1285, 4391 and 4700,
+      and the admin help pages 4658, 5759 and 9015, or they show errors.
+    - Pages inherit their groups from the pages above, so pages under Members
+      (1284) are members-only only if Members, or a page between, has a group.
+      Members itself has none; Membership (1285) does. Settle whether the
+      newsletters under Members should be members-only.
     - `/css/2016-nzffa.css` is built from five other stylesheets with
       `r:find id="..."`, which needs Radiant's fix for finding stylesheets
       by id. Without it the site loses its styling.

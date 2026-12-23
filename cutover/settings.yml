@@ -82,11 +82,11 @@ membership.resigned_group_id:
   from: nzffa.resigned_members_group_id
   note: The December 2026 export has it under nzffa, not stnz.
 membership.group_roles:
-  decide: >-
-    A line for each officer, such as "secretary = 514" (the Secretary group).
-    STNZ's pages use the tags for secretary, president, treasurer, councillor
-    and newsletter_editor, and each needs its line here or the page shows an
-    error. Which groups the other four have is to settle.
+  value: "secretary = 514"
+  note: >-
+    STNZ has a Secretary group and a Committee (205), but no president,
+    treasurer, councillor or newsletter editor (Dean, 23 December 2026).
+    Take those officers' tags out of the pages; see step 14.
 membership.group_lists:
   value: ""
   note: For r:branches and the like on pages. STNZ has no branches.
