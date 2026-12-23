@@ -126,6 +126,8 @@ membership.main_group_label:
   default: true
 membership.subscription_groups.tracking_category:
   decide: The Xero tracking category for the marketplace levy, if STNZ uses tracking.
+membership.features.group_friends?:
+  decide: Whether groups can have friends. If so, turn it on, then add a friends group from each group's page.
 membership.features.subscription_on_details?:
   default: true
 membership.after_signup_path:
