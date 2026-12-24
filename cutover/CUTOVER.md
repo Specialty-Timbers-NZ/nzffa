@@ -252,3 +252,34 @@ manager's engine has them).
 - Pages using `r:forum:topics:latest`, `r:forum:topics:each` or
   `r:forum:posts:each` (check 12) list public forums' topics only. If
   `forum.public?` is off, they show nothing.
+
+## 5. Last: rewrite the admin help pages
+
+The help pages under Admin Help describe the old site, so rewrite them once
+everything above is settled. The membership manager's manual
+(`docs/manual.md` in its repository) explains the rules and can be linked to
+or copied from.
+
+- **Pages to rewrite** (STNZ, from the copy of 23 December 2026):
+  - Members: 2833 Member Management, and below it 1826 Special Cases and Role
+    types, 2499 Branch secretary roles, 6251 Updating branch officers, 6256
+    Subscription renewal reminders, 8230 Annual Rake Task, 8333 Create a
+    Branch or Action Group. Also 1537 Group_admin dashboard, 7764 Adjusting
+    levies & fees, 7765 Updating Branch Officers and 7639 Xero Tab. 6251 and
+    7765 look like the same subject: keep one.
+  - Newsletters: 2854 Creating a new newsletter, 2855 Sending newsletter,
+    2852 Publishing branch newsletters, 4003 Newsletter and those below it.
+  - Pages and tags: 2834 HTML and useful code, 2366 Radius tags and those
+    below it, 3136 Using CK editor, 3137 CK editor and images.
+  - Conference: 2862, 2863, 5655, 5656 and 2944.
+- **Decide whether STNZ needs them:** many were written for NZFFA (branches,
+  action groups, the levy, the Tree Grower) and came with its site. So did the
+  test pages under 6346 and 6435.
+- **Changed most:** group admins (was branch admins) and officer roles,
+  friends, newsletters written by group admins from a page, the unsubscribe
+  link, conference setup, levies and fees in Settings, the Xero page, renewal
+  reminders, CKEditor 5, and tags (Available Tags in the page editor).
+- **Pictures** show the old admin screens, so they need taking again.
+- **Leave out** what's gone, such as `r:search` and the old rake tasks' names.
+- Links to a help page break if its address changes: keep the address, or
+  redirect it.
