@@ -237,6 +237,37 @@ manager's engine has them).
     - Dates now show New Zealand's day. The old site showed some a day early.
     - Names of layouts and snippets differ in case ("FFT_main", "fft_main").
       That works on MySQL and MariaDB, but not on SQLite or PostgreSQL.
+15. Tags under their old names. They still work, so this can wait until the site
+    has settled, but do it before a Radiant release drops them. Check 17
+    lists where they are.
+    On STNZ's pages, 24 December 2026:
+    - `r:url`, 669 uses: on 162 pages, 16 of them drafts; in the layouts `main` and
+      `fft_main`; and in the snippets `adverts-menu`, `breadcrumbz`,
+      `corresponding-tg`, `cssmenu`, `cssmenu2`, `cssmenu_nzffa` and
+      `library-menu`.
+    - Page 5915 has it inside `r:assets:each`, so change that one by hand first.
+    - `r:assets:link`: page 2029, twice.
+    - None of the other old names.
+    - Change them with Find/Replace, under Content in the admin, after a
+      backup, as it has no undo. Then run check 17 again.
+
+      | Old name | Use instead |
+      |---|---|
+      | `r:url` | `r:path` |
+      | `r:if_url`, `r:unless_url` | `r:if_path`, `r:unless_path` |
+      | `r:navigation urls="..."`, and `r:url` in it | `paths="..."`, `r:path` |
+      | `r:comment` | `r:hide` (with the forum, `r:comment` shows a comment) |
+      | `r:meta`, `r:rfc1123_date` | `r:field`, `r:date format="rfc1123"` |
+      | `r:assets:link`, `r:assets:image` and the like | `r:asset:link`, `r:asset:image` |
+      | `r:truncate`, `r:recipient:edit_url` | `r:truncated`, `r:recipient:edit_preferences_url` |
+      | `r:tbdoy` | `r:tbody` |
+
+    - Inside `r:assets:each`, `r:url` is the file's address, not the page's.
+      Change it to `r:asset:url` there: `r:path` would link to the page.
+      Leave `r:assets:each` itself, which isn't an old name.
+    - `r:navigation` with `urls` needs Radiant's fix for it (radiant/radiant#515).
+    - `lib/tasks/pests.rake`, which imported the pest pages in 2009, uses
+      `Page.find_by_url`, which fails on Rails 8. Leave it out of the new site.
 
 ## 4. After cutover
 
