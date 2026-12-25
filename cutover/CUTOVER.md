@@ -262,8 +262,10 @@ manager's engine has them).
     - Look at the home page, Timber species, Timber grades, the marketplace and an
       advert, on a computer and a phone. Timber grades has the edit Dean made on
       the live site on 26 December, which turns its links into tiles.
-    - Not looked at yet: the forms members fill in to place an advert, and
-      signed-in members' pages. Try them in the new look.
+    - Sign in as a member and look at the company listing, a new advert, My
+      adverts, the account pages and the members page, and as a group admin at a
+      group's members and messages. They were tried with a made-up member, but
+      not with a subscription, an invoice, or topics in the forum.
     - The samples on the trial copy (a company and its adverts) aren't part of it.
 16. Tags under their old names. They still work, so this can wait until the site
     has settled, but do it before a Radiant release drops them. Check 17

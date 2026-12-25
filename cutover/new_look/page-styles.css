@@ -173,3 +173,66 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
   #content .menu-section { padding: 16px; }
   #content :is(.intro .menu-section, .menu-section.intro) > p { font-size: 26px; }
 }
+
+/* Members' forms: adverts, company listing, account, profile and registration */
+#content form:is([action^="/adverts"][enctype], .friendly, [action^="/membership/"], [action^="/become-a-member"]) {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px 28px; align-items: start; box-sizing: border-box; max-width: 900px; margin: 22px 24px 22px 0; padding: 24px 28px; background: #fff; border: 1px solid var(--stnz-line); border-radius: var(--stnz-radius);
+  & > :is(p, fieldset, h3, .new_password) { min-width: 0; margin: 0; }
+  & > p:empty { display: none; }
+  & > :is(fieldset, h3, .new_password, .errorExplanation, p:not(:has(input, select, textarea)), p:has(textarea, .semi, input[type=submit], input[type=checkbox], input[type=file], input ~ label ~ input)) { grid-column: 1 / -1; }
+  & :is(input:not([type=checkbox], [type=radio], [type=submit], [type=file], [type=hidden]), select, textarea) { width: 100%; min-width: 0; margin: 4px 0 0; }
+  & textarea[rows="3"] { min-height: 0; }
+  & p:has(input[type=file]) img { display: block; margin: 6px 0; border-radius: 6px; }
+  & :is(p:not(:has(input[type=checkbox])), fieldset, .semi) > br { display: none; }
+  & :is(p:not(:has(input[type=checkbox])), .semi) > label { display: block; }
+}
+#content form.friendly .formnote { display: block; margin-top: 4px; font-size: 19px; line-height: 1.25; color: var(--stnz-muted); }
+#content form.friendly :is(p:has(.semi), .new_password) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px 28px; }
+#content form.friendly .new_password p { margin: 0; }
+#content form.friendly p:has(input ~ label ~ input) label ~ label { margin-top: 12px; }
+/* The new password's boxes are always there, so the link that would open them isn't needed. The trap for spam bots stays out of sight. */
+#content :is(.display_password, .innocuous) { display: none; }
+#content fieldset:has(> input + br + input) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 8px 28px; }
+#content .menu-section form.friendly { margin: 0; padding: 0; background: none; border: 0; }
+#content .advert_choices label { padding: 3px 0; }
+#content :is(input[type=checkbox], input[type=radio]) { width: 18px; height: 18px; margin: 0 4px 0 0; vertical-align: -2px; accent-color: var(--stnz-green); }
+#content .error-with-field .error { display: block; margin-top: 4px; font-size: 19px; color: #8a1c12; }
+#content .errorExplanation { padding: 14px 20px; color: #8a1c12; background: #fdf3f1; border: 1px solid #e6b8b1; border-radius: var(--stnz-radius); }
+#content input[type=file] { max-width: 100%; margin-top: 6px; font: 400 19px/1.3 'Josefin Sans', Arial, sans-serif; }
+#content input[type=file]::file-selector-button { margin-right: 12px; padding: 6px 14px 4px; font: inherit; color: var(--stnz-green); background: #fff; border: 1px solid #9cc79a; border-radius: 6px; cursor: pointer; }
+#content .button_to button { padding: 6px 14px 4px; font: 400 19px/1.3 'Josefin Sans', Arial, sans-serif; color: var(--stnz-green); background: #fff; border: 1px solid #9cc79a; border-radius: 6px; cursor: pointer; }
+#content .button_to button:hover { color: #fff; background: var(--stnz-green); }
+
+/* Members' pages: links as tiles, and lists of adverts or members as tables */
+#content p:has(> a[href="/adverts/new"]) { display: flex; flex-wrap: wrap; gap: 10px; }
+#content p:has(> a[href="/adverts/new"]) br { display: none; }
+#content :is(p > a[href="/adverts/new"], p > a[href="/adverts/edit_company_listing"], .menu-section li a[href^="/adverts/"]) { display: inline-block; box-sizing: border-box; min-width: 230px; padding: 12px 16px; line-height: 1.2; text-decoration: none; background: #fff; border: 1px solid var(--stnz-line); border-radius: 6px; }
+#content :is(p > a[href="/adverts/new"], p > a[href="/adverts/edit_company_listing"], .menu-section li a[href^="/adverts/"]):hover { border-color: var(--stnz-green); }
+#content .menu-section ul:has(> li a[href="/adverts/my_adverts"]) { display: flex; flex-wrap: wrap; gap: 10px; }
+#content .menu-section li:has(a[href^="/adverts/"]) { margin: 0 !important; }
+#content > a:is([href^="/members/"], [href^="/group_admin/"]) { line-height: 1.6; color: var(--stnz-green); text-decoration: underline; text-decoration-color: #9cc79a; text-underline-offset: 3px; }
+#content td > h2 { margin-left: 0; }
+#content > fieldset.px3 { margin-top: 44px; }
+#content > fieldset.px3 ~ .menu-section { display: flow-root; }
+#content table:is(:has(> tbody .button_to), .px1[style="margin-top: 1em"]) { width: 100%; margin: 20px 0; border-collapse: collapse; }
+#content table:is(:has(> tbody .button_to), .px1[style="margin-top: 1em"]) :is(th, td) { padding: 12px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--stnz-line); }
+#content table:is(:has(> tbody .button_to), .px1[style="margin-top: 1em"]) th { color: var(--stnz-green-dark); background: var(--stnz-tint); }
+#content table:has(> tbody .button_to) td:nth-child(4) { white-space: nowrap; }
+#content table.px1[style="margin-top: 1em"] th[style*="100px"] { min-width: 150px; }
+#content h1:has(+ form) { margin: 0 0 14px; padding: 0; font: 300 40px/1.2 'Josefin Sans', Arial, sans-serif; color: var(--stnz-green); background: none; }
+@media (max-width: 740px) {
+  #content form:is([action^="/adverts"][enctype], .friendly, [action^="/membership/"], [action^="/become-a-member"]) { margin-right: 0; padding: 16px; }
+  /* Account details one above the other, and the members page with its officers at the end */
+  #content table:has(a[href^="/membership/update"]) :is(tbody, tr, td) { display: block; width: auto !important; }
+  #content:has(> fieldset.px3) { display: flex; flex-direction: column; }
+  #content > fieldset.px3 { order: 1; float: none !important; max-width: none !important; margin: 24px 0 0 !important; text-align: left !important; }
+}
+@media (max-width: 1000px) {
+  /* Each advert is a card */
+  #content table:has(> tbody .button_to) thead { display: none; }
+  #content table:has(> tbody .button_to) :is(tbody, tr) { display: block; }
+  #content table:has(> tbody .button_to) tr { margin-bottom: 14px; padding: 14px 16px; border: 1px solid var(--stnz-line); border-radius: var(--stnz-radius); }
+  #content table:has(> tbody .button_to) td { display: block; padding: 3px 0; border: 0; }
+  #content table:has(> tbody .button_to) td:nth-child(n+5) { display: inline-block; vertical-align: middle; margin: 8px 14px 0 0; }
+  #content table.px1[style="margin-top: 1em"] { display: block; overflow-x: auto; }
+}

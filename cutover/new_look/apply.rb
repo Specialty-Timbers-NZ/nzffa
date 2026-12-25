@@ -43,6 +43,7 @@ class NewLook
     main_layout
     nested_layouts
     marketplace
+    account_pages
     missing_snippets
     remove
     check
@@ -120,13 +121,23 @@ class NewLook
     choices.update!(content: file("marketplace_choices.html"))
 
     # The marketplace names its own pages now, so there the crumbs come from
-    # the snippet's own lines. An advert's path is /12-title/, without /adverts.
+    # the snippet's own lines. The layout sees only the last part of these
+    # addresses: /12-title/ for an advert, /my_adverts/ and /new/ for a
+    # member's pages. Other pages end in /new/ and /edit/ too, so those two go
+    # by the marketplace's layout.
     crumbs = '<r:breadcrumbs separator="&raquo;&nbsp;"/>'
     link = '<a href="/adverts/">Marketplace</a>'
+    member = %(<r:find id="1"><a href="<r:path/>"><r:breadcrumb/></a></r:find>&raquo; #{link}&raquo; <r:title/>)
     trail = Snippet.find_by!(name: "breadcrumbz")
     trail.update!(content: edit("Snippet breadcrumbz", trail.content,
-                                crumbs => %(<r:unless_path matches="^/(adverts|\\d+-)">#{crumbs}</r:unless_path>),
-                                link => "#{link}&raquo; #{crumbs}"))
+                                crumbs => %(<r:unless_path matches="^/(adverts|\\d+-|my_adverts|edit_company_listing|(new|edit)/?$)">#{crumbs}</r:unless_path>),
+                                link => "#{link}&raquo; #{crumbs}",
+                                '<r:if_path matches="adverts">' => '<r:if_path matches="^/adverts">',
+                                '<r:if_path matches="become-a-member">' => lambda { |found|
+                                  %(<r:if_path matches="^/(my_adverts|edit_company_listing)">#{member}</r:if_path>\n) +
+                                    %(<r:if_path matches="^/(new|edit)/?$"><r:if_layout name="^fft$">#{member}</r:if_layout>) +
+                                    %(<r:unless_layout name="^fft$">#{crumbs}</r:unless_layout></r:if_path>\n#{found})
+                                }))
     frame = '<r:if_path matches="^/adverts/?$"><div class="marketplace"></r:if_path>' \
             '<r:if_path matches="^/(adverts/)?\d+-"><div class="marketplace one"></r:if_path>' \
             '<r:content_for_layout/>' \
@@ -134,6 +145,14 @@ class NewLook
     layout = Layout.find(62)
     layout.update!(content: edit("Layout #{layout.name}", layout.content, "<r:content_for_layout/>" => frame))
     say "marketplace: choices as tiles, a frame for its styles, and its breadcrumbs"
+  end
+
+  # These pages give a title, but have no heading of their own.
+  def account_pages
+    layout = Layout.find(36)
+    heading = '<r:if_path matches="^/(account|login|preferences|edit_profile|directory|profile)/?$"><h2><r:title/></h2></r:if_path>'
+    layout.update!(content: edit("Layout #{layout.name}", layout.content, %r{^(?=.*<r:content_for_layout/>)} => "#{heading}\n"))
+    say "layout #{layout.name}: a heading on the account pages"
   end
 
   def missing_snippets
