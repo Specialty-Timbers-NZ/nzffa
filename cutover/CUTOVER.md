@@ -102,6 +102,13 @@ manager's engine has them).
    `nzffa-address` → `org-address` and `nzffa-contact-details` →
    `org-contact-details`.
 7. Set `reader.layout`.
+   There's one form or page for each job now (26 December 2026):
+   registration is `/become-a-member`, the account page `/account`, contact
+   details `/account/edit_profile`, and the email address and password
+   `/account/preferences`. The old `/membership/register`,
+   `/membership/details` and `/membership/update` go to them, so links in
+   pages still work.
+   Step 15 changes STNZ's member layout to match.
 8. The forum (gem `radiant_forum`):
    - Copy and run its migration. The old tables and their rows stay.
    - Copy the old server's `shared/post_attachments` folder across and run

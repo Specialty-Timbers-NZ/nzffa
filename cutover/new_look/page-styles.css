@@ -175,11 +175,11 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
 }
 
 /* Members' forms: adverts, company listing, account, profile and registration */
-#content form:is([action^="/adverts"][enctype], .friendly, [action^="/membership/"], [action^="/become-a-member"]) {
+#content form:is([action^="/adverts"][enctype], .friendly, [action^="/become-a-member"]) {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px 28px; align-items: start; box-sizing: border-box; max-width: 900px; margin: 22px 24px 22px 0; padding: 24px 28px; background: #fff; border: 1px solid var(--stnz-line); border-radius: var(--stnz-radius);
-  & > :is(p, fieldset, h3, .new_password) { min-width: 0; margin: 0; }
+  & > :is(p, fieldset, h3) { min-width: 0; margin: 0; }
   & > p:empty { display: none; }
-  & > :is(fieldset, h3, .new_password, .errorExplanation, p:not(:has(input, select, textarea)), p:has(textarea, .semi, input[type=submit], input[type=checkbox], input[type=file], input ~ label ~ input)) { grid-column: 1 / -1; }
+  & > :is(fieldset, h3, .errorExplanation, p:not(:has(input, select, textarea)), p:has(textarea, .semi, input[type=submit], input[type=checkbox], input[type=file], input ~ label ~ input)) { grid-column: 1 / -1; }
   & :is(input:not([type=checkbox], [type=radio], [type=submit], [type=file], [type=hidden]), select, textarea) { width: 100%; min-width: 0; margin: 4px 0 0; }
   & textarea[rows="3"] { min-height: 0; }
   & p:has(input[type=file]) img { display: block; margin: 6px 0; border-radius: 6px; }
@@ -187,12 +187,12 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
   & :is(p:not(:has(input[type=checkbox])), .semi) > label { display: block; }
 }
 #content form.friendly .formnote { display: block; margin-top: 4px; font-size: 19px; line-height: 1.25; color: var(--stnz-muted); }
-#content form.friendly :is(p:has(.semi), .new_password) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px 28px; }
-#content form.friendly .new_password p { margin: 0; }
+#content form.friendly p:has(.semi) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px 28px; }
 #content form.friendly p:has(input ~ label ~ input) label ~ label { margin-top: 12px; }
-/* The new password's boxes are always there, so the link that would open them isn't needed. The trap for spam bots stays out of sight. */
-#content :is(.display_password, .innocuous) { display: none; }
+/* The trap for spam bots stays out of sight. */
+#content .innocuous { display: none; }
 #content fieldset:has(> input + br + input) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 8px 28px; }
+#content form[action^="/adverts"] p > b:first-child { display: block; }
 #content .menu-section form.friendly { margin: 0; padding: 0; background: none; border: 0; }
 #content .advert_choices label { padding: 3px 0; }
 #content :is(input[type=checkbox], input[type=radio]) { width: 18px; height: 18px; margin: 0 4px 0 0; vertical-align: -2px; accent-color: var(--stnz-green); }
@@ -212,6 +212,14 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
 #content .menu-section li:has(a[href^="/adverts/"]) { margin: 0 !important; }
 #content > a:is([href^="/members/"], [href^="/group_admin/"]) { line-height: 1.6; color: var(--stnz-green); text-decoration: underline; text-decoration-color: #9cc79a; text-underline-offset: 3px; }
 #content td > h2 { margin-left: 0; }
+/* The account page: each detail beside its name, and messages such as "Your details have been saved" */
+#content .dashboard_module dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 28px; margin: 14px 0; }
+#content .dashboard_module :is(dt, dd) { margin: 0; line-height: 1.3; overflow-wrap: anywhere; }
+#content .dashboard_module dt { color: var(--stnz-muted); }
+#content .dashboard_module address { font-style: normal; }
+#content .dashboard_module > p { line-height: 1.5; }
+#content :is(.notice, .error):has(> p) { margin: 16px 24px 16px 0; padding: 12px 20px; background: var(--stnz-tint); border: 1px solid var(--stnz-line); border-radius: var(--stnz-radius); }
+#content :is(.notice, .error) > p { margin: 0; }
 #content > fieldset.px3 { margin-top: 44px; }
 #content > fieldset.px3 ~ .menu-section { display: flow-root; }
 #content table:is(:has(> tbody .button_to), .px1[style="margin-top: 1em"]) { width: 100%; margin: 20px 0; border-collapse: collapse; }
@@ -221,9 +229,10 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
 #content table.px1[style="margin-top: 1em"] th[style*="100px"] { min-width: 150px; }
 #content h1:has(+ form) { margin: 0 0 14px; padding: 0; font: 300 40px/1.2 'Josefin Sans', Arial, sans-serif; color: var(--stnz-green); background: none; }
 @media (max-width: 740px) {
-  #content form:is([action^="/adverts"][enctype], .friendly, [action^="/membership/"], [action^="/become-a-member"]) { margin-right: 0; padding: 16px; }
-  /* Account details one above the other, and the members page with its officers at the end */
-  #content table:has(a[href^="/membership/update"]) :is(tbody, tr, td) { display: block; width: auto !important; }
+  #content form:is([action^="/adverts"][enctype], .friendly, [action^="/become-a-member"]) { margin-right: 0; padding: 16px; }
+  /* Each account detail under its name, and the members page with its officers at the end */
+  #content .dashboard_module dl { grid-template-columns: 1fr; gap: 0; }
+  #content .dashboard_module dd { margin-bottom: 10px; }
   #content:has(> fieldset.px3) { display: flex; flex-direction: column; }
   #content > fieldset.px3 { order: 1; float: none !important; max-width: none !important; margin: 24px 0 0 !important; text-align: left !important; }
 }

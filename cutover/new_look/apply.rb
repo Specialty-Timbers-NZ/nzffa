@@ -130,7 +130,7 @@ class NewLook
     member = %(<r:find id="1"><a href="<r:path/>"><r:breadcrumb/></a></r:find>&raquo; #{link}&raquo; <r:title/>)
     trail = Snippet.find_by!(name: "breadcrumbz")
     trail.update!(content: edit("Snippet breadcrumbz", trail.content,
-                                crumbs => %(<r:unless_path matches="^/(adverts|\\d+-|my_adverts|edit_company_listing|(new|edit)/?$)">#{crumbs}</r:unless_path>),
+                                crumbs => %(<r:unless_path matches="^/(adverts|\\d+-|my_adverts|edit_company_listing|become-a-member|(new|edit)/?$)">#{crumbs}</r:unless_path>),
                                 link => "#{link}&raquo; #{crumbs}",
                                 '<r:if_path matches="adverts">' => '<r:if_path matches="^/adverts">',
                                 '<r:if_path matches="become-a-member">' => lambda { |found|
@@ -147,11 +147,15 @@ class NewLook
     say "marketplace: choices as tiles, a frame for its styles, and its breadcrumbs"
   end
 
-  # These pages give a title, but have no heading of their own.
+  # These pages give a title, but have no heading of their own. The account
+  # page has the words about joining that were on the member's details page,
+  # which goes to it now. Messages such as "Your details have been saved"
+  # weren't shown on any of these pages, as the layout left them out.
   def account_pages
     layout = Layout.find(36)
-    heading = '<r:if_path matches="^/(account|login|preferences|edit_profile|directory|profile)/?$"><h2><r:title/></h2></r:if_path>'
-    layout.update!(content: edit("Layout #{layout.name}", layout.content, %r{^(?=.*<r:content_for_layout/>)} => "#{heading}\n"))
+    heading = '<r:if_path matches="^/(become-a-member|reader_activation|login|preferences|edit_profile|directory|profile)/?$"><h2><r:title/></h2></r:if_path>'
+    layout.update!(content: edit("Layout #{layout.name}", layout.content, %r{^(?=.*<r:content_for_layout/>)} => "#{heading}\n<r:content part=\"signals\"/>\n",
+                                '"^/(details|subscriptions|update|renew)/$"' => '"^/(account|subscriptions|renew)/$"'))
     say "layout #{layout.name}: a heading on the account pages"
   end
 

@@ -134,7 +134,8 @@ membership.after_signup_path:
   decide: >-
     The address of page 1284 on the new site, where STNZ's old registration
     page sent new readers (its MembershipController::AFTER_SIGNUP_PATH), or
-    blank to send them to their details page.
+    blank for the reader's page that says to
+    check for the activation email.
 membership.print_notes:
   decide: >-
     Notes printed on a renewal for special cases, as "code = note" lines, or
@@ -254,3 +255,9 @@ forum.name:
   decide: What STNZ calls its forum. The live site says "NZFFA Archives", from the shared old code; blank gives "Forum".
 reader.layout:
   decide: The layout the old site used for reader forms.
+reader.default_country:
+  value: New Zealand
+  note: Chosen already in the list of countries on the registration and contact details forms.
+reader.show_nicknames?:
+  default: true
+  note: Off, so the forms don't ask for a nickname. The old membership forms didn't.
