@@ -1,0 +1,28 @@
+<details id="headlines-menu"<r:if_id in="1"> class="home" open="open"</r:if_id>>
+  <summary>Headlines</summary>
+  <r:cache name="fft-headlines-menu" time="120"><div id="headlines">
+    <ul>
+      <r:find id="2321"><r:children:each limit="20" by="published_at" order="desc">
+      <li><r:link:title/>
+        <span class="date"><r:date format="%B %Y" for="published_at"/></span>
+        <r:truncated words="30"><r:content part="body"/></r:truncated></li>
+      </r:children:each></r:find>
+    </ul>
+    <p class="archive"><r:find id="2321"><a href="<r:path/>">Article archive &raquo;</a></r:find></p>
+  </div></r:cache>
+</details>
+<script>
+  // On phones the headlines would cover the page, so they start closed.
+  if (window.matchMedia("(max-width: 1020px)").matches) document.getElementById("headlines-menu").removeAttribute("open");
+  // The panel is as long as the page beside it, and follows it if the page grows.
+  document.addEventListener("DOMContentLoaded", function() {
+    var page = document.getElementById("site-wrapper"), panel = document.getElementById("headlines");
+    if (!page || !window.ResizeObserver) return;
+    var watch = new ResizeObserver(function() {
+      var top = document.getElementById("headlines-menu").getBoundingClientRect().top;
+      panel.style.setProperty("--page-height", page.getBoundingClientRect().bottom - top + "px");
+    });
+    watch.observe(page);
+    watch.observe(document.body);
+  });
+</script>

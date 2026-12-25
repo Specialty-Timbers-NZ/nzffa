@@ -16,6 +16,7 @@ own business details were never put in the old code.
 | `groups.yml` | moves to the reader group tree |
 | `checks.sql` | read-only checks on a copy of the old database |
 | `check_settings.rb` | checks `settings.yml` against the membership manager's list of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib cutover/check_settings.rb` |
+| `new_look/` | the new look and the tidy-up of layouts, snippets and stylesheets, with `apply.rb`, which puts them in place |
 
 Still to come, as the port gets there: the Rails 8 site app itself (once
 Radiant settles how sites are made, radiant/radiant#466), and the import
@@ -163,7 +164,7 @@ manager's engine has them).
 12. Membership tags and the yearly reminder:
     - Branch admins are now group admins. Run `group_admin.sql`, one line at
       a time, on the new site only, then check 16 again: it should find
-      nothing but pages 1537 and 5656, until part 7. Sign in as a group admin
+      nothing but pages 1537 and 5656, until part 5. Sign in as a group admin
       who isn't the secretary and open their group's page. `/branch_admin/`
       addresses still work and go to `/group_admin/`.
     - In cron, `radiant:extensions:nzffa:subscription_email_warnings` (14
@@ -237,10 +238,38 @@ manager's engine has them).
     - Dates now show New Zealand's day. The old site showed some a day early.
     - Names of layouts and snippets differ in case ("FFT_main", "fft_main").
       That works on MySQL and MariaDB, but not on SQLite or PostgreSQL.
-15. Tags under their old names. They still work, so this can wait until the site
+15. The new look, agreed with Dean on a copy of the site, 26 December 2026. It
+    changes the new site's database only. Do it before step 16, which edits the
+    same layouts and snippets.
+    - It gives Headlines a tab under the green bar, open on the home page and
+      closed elsewhere. Lists of links and the marketplace's choices become
+      tiles, and adverts, forms and boxes get new styles. It also takes out
+      layouts, snippets, scripts and stylesheets that nothing used, and the old
+      Google Analytics code, which stopped collecting in 2023.
+    - Back up the database. Run `bin/rails runner cutover/new_look/apply.rb` to
+      see what it would do, then again with `APPLY=1` in front to do it. It does
+      everything or nothing.
+    - It stops if a stylesheet, layout or snippet it replaces or removes has
+      changed on the live site since the copy of 23 December 2026, or if a page
+      has begun to use something it removes. Bring the change into the files in
+      `new_look/` first, then update the fingerprint in `apply.rb`.
+    - Browsers keep a stylesheet for 30 days, so the site's stylesheet moves from
+      `/css/2016-nzffa.css` to `/css/stnz-2026.css`. After a later change to the
+      styles, visitors may see the old ones for up to 30 days unless the address
+      changes again.
+    - The wood behind Headlines is asset 1869 (`PICT1817-bg2.jpg`). Check it came
+      across, and that `/system/assets/1869/PICT1817-bg2.jpg` opens.
+    - Look at the home page, Timber species, Timber grades, the marketplace and an
+      advert, on a computer and a phone. Timber grades has the edit Dean made on
+      the live site on 26 December, which turns its links into tiles.
+    - Not looked at yet: the forms members fill in to place an advert, and
+      signed-in members' pages. Try them in the new look.
+    - The samples on the trial copy (a company and its adverts) aren't part of it.
+16. Tags under their old names. They still work, so this can wait until the site
     has settled, but do it before a Radiant release drops them. Check 17
     lists where they are.
     On STNZ's pages, 24 December 2026:
+    - Counted before step 15, which removes some of these layouts and snippets.
     - `r:url`, 669 uses: on 162 pages, 16 of them drafts; in the layouts `main` and
       `fft_main`; and in the snippets `adverts-menu`, `breadcrumbz`,
       `corresponding-tg`, `cssmenu`, `cssmenu2`, `cssmenu_nzffa` and
