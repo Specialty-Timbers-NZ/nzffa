@@ -158,6 +158,8 @@ class NewLook
     heading = '<r:if_path matches="^/(register|account|reader_activation|login|preferences|edit_profile|directory|profile)/?$"><h2><r:title/></h2></r:if_path>'
     layout.update!(content: edit("Layout #{layout.name}", layout.content, %r{^(?=.*<r:content_for_layout/>)} => "#{heading}\n<r:content part=\"signals\"/>\n",
                                 '"/become-a-member/"' => '"^/register/?$"',
+                                # In the "Registration page words" setting now (settings.yml).
+                                '<r:content part="register"/>' => "",
                                 %r{^<r:if_path matches="\^/\(details\|subscriptions\|update\|renew\)/\$">\n<h2>Account</h2>\n.*?</r:if_path>\n}m => ""))
     say "layout #{layout.name}: a heading on the account pages"
   end

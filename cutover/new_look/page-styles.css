@@ -48,6 +48,7 @@
 #content .menu-section p { color: var(--stnz-green-dark); }
 /* The opening statement in a green box, as on the home and Timber grades pages */
 #content :is(.intro .menu-section, .menu-section.intro) > p { font-size: 29px; line-height: 1.25; }
+#content .registration_words { margin-bottom: 24px; }
 #content .menu-section ul { list-style: none; margin-left: 0; }
 #content .menu-section ul ul { margin-left: 1.2em; }
 /* Links beside a picture stop at it, rather than running behind */

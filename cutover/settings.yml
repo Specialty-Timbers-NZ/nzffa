@@ -267,6 +267,14 @@ forum.name:
 reader.layout:
   value: logged-in_layout
   note: As the live site has it.
+reader.registration_words:
+  value: |-
+    <p>Registering with Specialty Timbers NZ is free, and you can receive our FREE regular newsletter, which provides news, information, updates on building regulations, what's happening in the marketplace, and other information useful for buyers and specifiers.</p>
+    <p>Once you're registered, you can apply to become a member.</p>
+  note: >-
+    Registration page words, above the form (Dean, 26 December 2026). From the
+    "register" part of the Membership page (1454), which stays on that page.
+    The members' layout still adds that page's "benefits" part.
 reader.require_confirmation?:
   value: "true"
   note: >-

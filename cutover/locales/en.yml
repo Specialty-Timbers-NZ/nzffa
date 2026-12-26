@@ -4,10 +4,6 @@
 # add to it as more pages are ported.
 en:
   radiant_membership_manager:
-    registration:
-      # The old page's wording, changed for the newsletter box and for joining
-      # by application. The gem's default has the full legal name.
-      intro: "Registration with Specialty Timbers NZ is free. Once registered, you can apply to become a member."
     orders:
       # The old page after paying online.
       update_listing: "Please update your %{group} Marketplace Listing"

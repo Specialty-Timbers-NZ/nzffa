@@ -103,7 +103,8 @@ manager's engine has them).
      application form in place of the old one. Pages that link to it still work.
      Page 9035, where the old form went afterwards, can then go;
    - page 1454 (Membership) says people "can" receive the newsletter, not
-     "will", as its "register" part is shown beside the registration form;
+     "will". The registration form's own words are the "Registration page
+     words" setting (`reader.registration_words` in `settings.yml`);
    - the account emails show a password only when someone else registered the
      reader, and the emails' layout has STNZ's name as its title;
    - nobody is added to the newsletter group.
