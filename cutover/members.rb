@@ -17,6 +17,7 @@ class StnzMembers
   # group. Check it against the registrations by day, which this shows.
   OPENED = Time.find_zone!("Auckland").local(2025, 7, 14)
   APPLICATION_PAGE = 9034
+  REGISTRATION_PAGE = 1454
 
   def self.run(apply:)
     ActiveRecord::Base.transaction do
@@ -37,6 +38,7 @@ class StnzMembers
     subscribe_members
     fill_registered
     application_page
+    registration_words
     account_emails
   end
 
@@ -125,6 +127,18 @@ class StnzMembers
       <p><a href="/membership/join"><b>Apply for membership &raquo;</b></a></p>
     HTML
     say "page #{APPLICATION_PAGE}: a link to the new application form in place of the old form, above the rules"
+  end
+
+  # Shown beside the registration form, where the newsletter is a box to tick.
+  def registration_words
+    part = Page.find(REGISTRATION_PAGE).parts.find_by(name: "register")
+    old = "you will receive our FREE regular newsletter"
+    unless part&.content.to_s.include?(old)
+      return say("page #{REGISTRATION_PAGE}: its \"register\" part no longer says \"#{old}\", so it's left as it is")
+    end
+
+    part.update!(content: part.content.sub(old, old.sub("will", "can")))
+    say "page #{REGISTRATION_PAGE}: \"you can receive\" the newsletter, not \"will\""
   end
 
   # The line with a password is for people someone else registered.
