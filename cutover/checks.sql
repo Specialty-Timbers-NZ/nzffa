@@ -133,3 +133,19 @@ UNION ALL
 SELECT 'snippet', id, name, content LIKE '%<r:assets:%' AND content LIKE '%<r:url%' FROM snippets WHERE content REGEXP '<r:(url|if_url|unless_url|navigation[^>]* urls|comment|meta|rfc1123_date|tbdoy|truncate|recipient:edit_url|assets:(top_padding|width|height|caption|asset_file_name|asset_content_type|asset_file_size|id|filename|image|flash|thumbnail|url|link|extension|if_content_type|page:title|page:url|title))[ :=/>]'
 UNION ALL
 SELECT 'message', id, subject, body LIKE '%<r:assets:%' AND body LIKE '%<r:url%' FROM messages WHERE body REGEXP '<r:(url|if_url|unless_url|navigation[^>]* urls|comment|meta|rfc1123_date|tbdoy|truncate|recipient:edit_url|assets:(top_padding|width|height|caption|asset_file_name|asset_content_type|asset_file_size|id|filename|image|flash|thumbnail|url|link|extension|if_content_type|page:title|page:url|title))[ :=/>]';
+
+-- 18. Members and registered readers, for members.rb (CUTOVER.md, step 5),
+--     which works these out again on the new site: readers and those who
+--     haven't confirmed, current members, and registrations by day around
+--     the opening on 14 July 2025. Times are stored in UTC, so New
+--     Zealand's day began at noon the day before.
+SELECT COUNT(*) AS readers, SUM(activated_at IS NULL) AS unconfirmed,
+       SUM(created_at >= '2025-07-13 12:00:00') AS since_opening FROM readers;
+SELECT COUNT(DISTINCT reader_id) AS current_members FROM memberships WHERE group_id = 515;
+SELECT DATE(created_at) AS day, COUNT(*) AS registered FROM readers
+WHERE created_at >= '2025-06-01' AND created_at < '2025-08-01' GROUP BY DATE(created_at) ORDER BY day;
+SELECT COUNT(DISTINCT r.id) AS for_the_registered_group
+FROM readers r JOIN memberships n ON n.reader_id = r.id AND n.group_id = 230
+WHERE r.created_at >= '2025-07-13 12:00:00' AND r.activated_at IS NOT NULL
+  AND r.id NOT IN (SELECT reader_id FROM memberships WHERE reader_id IS NOT NULL AND group_id IN (515, 519, 229, 517, 518, 520, 521, 522, 523, 525, 237, 312, 284))
+  AND r.id NOT IN (SELECT reader_id FROM subscriptions WHERE reader_id IS NOT NULL);

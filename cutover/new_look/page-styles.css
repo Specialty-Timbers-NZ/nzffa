@@ -175,7 +175,7 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
 }
 
 /* Members' forms: adverts, company listing, account, profile and registration */
-#content form:is([action^="/adverts"][enctype], .friendly, [action^="/become-a-member"]) {
+#content form:is([action^="/adverts"][enctype], .friendly) {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px 28px; align-items: start; box-sizing: border-box; max-width: 900px; margin: 22px 24px 22px 0; padding: 24px 28px; background: #fff; border: 1px solid var(--stnz-line); border-radius: var(--stnz-radius);
   & > :is(p, fieldset, h3) { min-width: 0; margin: 0; }
   & > p:empty { display: none; }
@@ -229,7 +229,7 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
 #content table.px1[style="margin-top: 1em"] th[style*="100px"] { min-width: 150px; }
 #content h1:has(+ form) { margin: 0 0 14px; padding: 0; font: 300 40px/1.2 'Josefin Sans', Arial, sans-serif; color: var(--stnz-green); background: none; }
 @media (max-width: 740px) {
-  #content form:is([action^="/adverts"][enctype], .friendly, [action^="/become-a-member"]) { margin-right: 0; padding: 16px; }
+  #content form:is([action^="/adverts"][enctype], .friendly) { margin-right: 0; padding: 16px; }
   /* Each account detail under its name, and the members page with its officers at the end */
   #content .dashboard_module dl { grid-template-columns: 1fr; gap: 0; }
   #content .dashboard_module dd { margin-bottom: 10px; }

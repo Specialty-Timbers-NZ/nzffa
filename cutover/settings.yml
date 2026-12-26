@@ -13,7 +13,8 @@
 
 # --- The organisation -------------------------------------------------------
 membership.name:
-  decide: The organisation's full legal name, as on invoices.
+  value: Specialty Timbers New Zealand Incorporated
+  note: The full legal name, as on invoices (Dean, 26 December 2026).
 membership.short_name:
   value: STNZ
   note: The old marketplace emails said "NZST Marketplace"; decide which STNZ uses.
@@ -41,9 +42,18 @@ membership.bank_account:
     STNZ's bank account for direct credit on printed invoices, or blank for
     no direct-credit line. The old print showed NZFFA's account
     (06 0501 0145507 00), inherited from NZFFA's code.
+membership.take_payments?:
+  value: "false"
+  note: Dean, 26 December 2026. Members don't pay on the website. Conferences can still take cards.
+membership.new_members_need_approval?:
+  value: "true"
+  note: STNZ's constitution says membership needs approval. Administrators decide, in Readers → Applications.
+membership.rules_path:
+  value: /contact/membership-application/
+  note: Page 9034, which keeps the membership rules once members.rb has replaced its old form.
 membership.payment_provider:
   value: windcave
-  note: The radiant_windcave extension (Windcave's REST API, replacing PxPay 1.0). Its own windcave.test_mode? stays off on the live site.
+  note: For conferences only, as members don't pay on the website. The radiant_windcave extension (Windcave's REST API, replacing PxPay 1.0). Its own windcave.test_mode? stays off on the live site.
 membership.direct_credit_note:
   default: "For Direct Crediting - Account No. %{account} - give your %{member_id_label} and name for reference:"
   note: Used only when STNZ sets a bank account.
@@ -64,14 +74,17 @@ membership.member_id_label:
 membership.secretary_group_id:
   from: stnz.secretarys_group_id
 membership.roles_group_id:
-  decide: Create a "Member roles" group if STNZ has officer groups (groups.yml), and set its id; else blank.
+  value: ""
+  note: Only the secretary has a reader group (membership.group_roles).
 membership.members_group_id:
-  from: stnz.full_membership_group_id
-  note: STNZ's code still put every active member in the "full membership" group.
+  value: "515"
+  note: Specialty Timbers (Dean, 26 December 2026). STNZ has the one membership group.
 membership.newsletter_group_id:
-  decide: STNZ's opt-in newsletter group (its UpdateReaderNewsletterPreferences had one newsletter).
+  value: "230"
+  note: FFT Newsletter, which the live site uses too.
 membership.non_members_group_id:
-  decide: A group for registered readers who haven't joined, or blank.
+  value: ""
+  note: The Registered group. members.rb makes it and sets this.
 membership.past_members_group_id:
   from: nzffa.past_members_group_id
   note: The December 2026 export has it under nzffa, not stnz.
@@ -118,24 +131,22 @@ membership.financial_year_end:
 
 # --- Features ---------------------------------------------------------------
 membership.features.levels?:
-  value: "true"
-  note: Business sizes small, medium and large (levels.yml).
+  value: "false"
+  note: One level, at $0 (levels.yml).
 membership.features.main_group?:
   value: "false"
 membership.main_group_label:
   default: true
 membership.subscription_groups.tracking_category:
-  decide: The Xero tracking category for the marketplace levy, if STNZ uses tracking.
+  default: true
+  note: Not used, as STNZ has no groups below the members group.
 membership.features.group_friends?:
   decide: Whether groups can have friends. If so, turn it on, then add a friends group from each group's page.
 membership.features.subscription_on_details?:
   default: true
 membership.after_signup_path:
-  decide: >-
-    The address of page 1284 on the new site, where STNZ's old registration
-    page sent new readers (its MembershipController::AFTER_SIGNUP_PATH), or
-    blank for the reader's page that says to
-    check for the activation email.
+  value: ""
+  note: Blank takes new readers to their account page, which asks them to confirm their email address.
 membership.print_notes:
   decide: >-
     Notes printed on a renewal for special cases, as "code = note" lines, or
@@ -201,8 +212,8 @@ membership.xero.invoices_since:
 
 # --- Other gems -------------------------------------------------------------
 marketplace.member_group_ids:
-  from: stnz.fft_marketplace_group_id
-  note: With the id in stnz.st_group_id too, after a comma.
+  value: "229, 515"
+  note: Farm Forestry Timbers, kept by hand, and the members.
 marketplace.current_subscription?:
   value: "false"
   note: The old site asked only for the group.
@@ -254,7 +265,13 @@ defaults.page.child_order:
 forum.name:
   decide: What STNZ calls its forum. The live site says "NZFFA Archives", from the shared old code; blank gives "Forum".
 reader.layout:
-  decide: The layout the old site used for reader forms.
+  value: logged-in_layout
+  note: As the live site has it.
+reader.require_confirmation?:
+  value: "true"
+  note: >-
+    New readers confirm their email address before they get newsletters or
+    apply to join.
 reader.default_country:
   value: New Zealand
   note: Chosen already in the list of countries on the registration and contact details forms.

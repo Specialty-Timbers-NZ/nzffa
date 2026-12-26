@@ -5,17 +5,9 @@
 en:
   radiant_membership_manager:
     registration:
-      # The old registration page's wording. The gem's default names the
-      # organisation by membership.name, which is to decide.
-      intro: "Registration with Specialty Timbers NZ is free. Once registered you will be signed up to our free e-newsletter. You'll also be able to join."
-    subscription_form:
-      # The old subscription form's wording.
-      level: "What is the size of your business?"
-      own_group_heading: "%{group} Marketplace"
-    subscription:
-      # The old subscription page's wording.
-      in_group: "Listing in %{group} Marketplace?"
-      level: "Forest Area:"
+      # The old page's wording, changed for the newsletter box and for joining
+      # by application. The gem's default has the full legal name.
+      intro: "Registration with Specialty Timbers NZ is free. Once registered, you can apply to become a member."
     orders:
       # The old page after paying online.
       update_listing: "Please update your %{group} Marketplace Listing"

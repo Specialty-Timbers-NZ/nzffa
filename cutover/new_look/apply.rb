@@ -130,13 +130,15 @@ class NewLook
     member = %(<r:find id="1"><a href="<r:path/>"><r:breadcrumb/></a></r:find>&raquo; #{link}&raquo; <r:title/>)
     trail = Snippet.find_by!(name: "breadcrumbz")
     trail.update!(content: edit("Snippet breadcrumbz", trail.content,
-                                crumbs => %(<r:unless_path matches="^/(adverts|\\d+-|my_adverts|edit_company_listing|become-a-member|(new|edit)/?$)">#{crumbs}</r:unless_path>),
+                                crumbs => %(<r:unless_path matches="^/(adverts|\\d+-|my_adverts|edit_company_listing|(register|subscriptions|renew|join|new|edit)/?$)">#{crumbs}</r:unless_path>),
                                 link => "#{link}&raquo; #{crumbs}",
                                 '<r:if_path matches="adverts">' => '<r:if_path matches="^/adverts">',
-                                '<r:if_path matches="become-a-member">' => lambda { |found|
+                                "&raquo; Registration" => "&raquo; <r:title/>",
+                                '"^/(details|subscriptions|update|renew)/$"' => '"^/(subscriptions|renew)/?$"',
+                                '<r:if_path matches="become-a-member">' => lambda { |_found|
                                   %(<r:if_path matches="^/(my_adverts|edit_company_listing)">#{member}</r:if_path>\n) +
                                     %(<r:if_path matches="^/(new|edit)/?$"><r:if_layout name="^fft$">#{member}</r:if_layout>) +
-                                    %(<r:unless_layout name="^fft$">#{crumbs}</r:unless_layout></r:if_path>\n#{found})
+                                    %(<r:unless_layout name="^fft$">#{crumbs}</r:unless_layout></r:if_path>\n<r:if_path matches="^/(register|join)/?$">)
                                 }))
     frame = '<r:if_path matches="^/adverts/?$"><div class="marketplace"></r:if_path>' \
             '<r:if_path matches="^/(adverts/)?\d+-"><div class="marketplace one"></r:if_path>' \
@@ -147,15 +149,16 @@ class NewLook
     say "marketplace: choices as tiles, a frame for its styles, and its breadcrumbs"
   end
 
-  # These pages give a title, but have no heading of their own. The account
-  # page has the words about joining that were on the member's details page,
-  # which goes to it now. Messages such as "Your details have been saved"
+  # These pages give a title, but have no heading of their own. The layout's
+  # words about joining go, as the account page says how to join, or where an
+  # application has got to. Messages such as "Your details have been saved"
   # weren't shown on any of these pages, as the layout left them out.
   def account_pages
     layout = Layout.find(36)
-    heading = '<r:if_path matches="^/(become-a-member|reader_activation|login|preferences|edit_profile|directory|profile)/?$"><h2><r:title/></h2></r:if_path>'
+    heading = '<r:if_path matches="^/(register|account|reader_activation|login|preferences|edit_profile|directory|profile)/?$"><h2><r:title/></h2></r:if_path>'
     layout.update!(content: edit("Layout #{layout.name}", layout.content, %r{^(?=.*<r:content_for_layout/>)} => "#{heading}\n<r:content part=\"signals\"/>\n",
-                                '"^/(details|subscriptions|update|renew)/$"' => '"^/(account|subscriptions|renew)/$"'))
+                                '"/become-a-member/"' => '"^/register/?$"',
+                                %r{^<r:if_path matches="\^/\(details\|subscriptions\|update\|renew\)/\$">\n<h2>Account</h2>\n.*?</r:if_path>\n}m => ""))
     say "layout #{layout.name}: a heading on the account pages"
   end
 

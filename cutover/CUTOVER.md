@@ -12,8 +12,9 @@ own business details were never put in the old code.
 | File | What it holds |
 |---|---|
 | `settings.yml` | every Radiant setting, with its value, the old setting it's copied from, or a decision still to make |
-| `levels.yml` | business size levels, the admin levy and the marketplace levy |
-| `groups.yml` | moves to the reader group tree |
+| `levels.yml` | the one level, at $0 |
+| `groups.yml` | the reader groups the membership manager uses |
+| `members.rb` | gives current members a $0 subscription, makes the Registered group, and leaves out the subscriptions and orders inherited from NZFFA |
 | `checks.sql` | read-only checks on a copy of the old database |
 | `check_settings.rb` | checks `settings.yml` against the membership manager's list of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib cutover/check_settings.rb` |
 | `new_look/` | the new look and the tidy-up of layouts, snippets and stylesheets, with `apply.rb`, which puts them in place |
@@ -28,12 +29,11 @@ manager's engine has them).
 1. Take a copy of the old database and run `checks.sql` on the copy.
 2. Settle every `decide:` in `settings.yml`, `levels.yml` and `groups.yml`
    with STNZ, using the check results. They include:
-   - **Business details**: legal name, postal address, phone, GST number,
+   - **Business details**: postal address, phone, bank account, GST number,
      logo, member number label.
-   - **Admin levy accounts**: the old code had none that worked; STNZ must
-     give its Xero accounts, or the levels aren't valid.
-   - **Level descriptions**: who the small, medium and large business
-     sizes are for.
+   - **Members and registered readers** (check 18): how many there are, how
+     many haven't confirmed their email address, and when registrations
+     began. Show Dean the counts before going on.
    - **Inherited NZFFA data** (checks 5–7): which special cases STNZ keeps;
      what to do with `@nzffa.org.nz` placeholder addresses; set
      `membership.xero.invoices_since` to the cutover date so no NZFFA-era
@@ -74,21 +74,38 @@ manager's engine has them).
 2. Run the import into the new site (task to come). It copies readers with
    `crypted_password` and `password_salt` unchanged: old passwords are
    checked and replaced with bcrypt at each reader's next sign-in, so send
-   **no** password reset email. `business_size` becomes the level;
-   `belongs_to_fft` becomes membership of the marketplace group.
+   **no** password reset email. The marketplace
+   group's readers stay as they are.
    The membership manager's migration keeps the old tables and rows and
    adds generic columns; the import then fills them and removes the old
    ones:
    - readers: `nzffa_membership_id` → `membership_id`.
-   - subscriptions: `business_size` → `level` (its value is the level's
-     key); `belong_to_fft` → a `group_subscriptions` row for the
-     marketplace group where it isn't there already. Then remove those
-     columns, and `membership_type` and `term`.
-   - groups: the marketplace group's `annual_levy` and `account_codes` → a
-     `subscription_groups` row (levels.yml), then remove the two columns.
-3. Apply `groups.yml` on the new site only.
+   - subscriptions and orders: step 5 leaves out what was inherited from
+     NZFFA, so nothing is copied. Remove `business_size`, `belong_to_fft`,
+     `membership_type` and `term`, and `annual_levy` and `account_codes`
+     from groups.
+3. Check the groups against `groups.yml`. None of them moves.
 4. Apply `settings.yml` and `levels.yml`.
-5. Copy `locales/en.yml` here into the new site's `config/locales/` (the
+5. Members and registered readers. Back up the database. Run `bin/rails runner
+   cutover/members.rb` to see the counts, and show them to Dean. Then run it
+   again with `APPLY=1` in front. It does everything or nothing, and sends no
+   emails:
+   - each current member of 515 gets a $0 subscription, so the Re-apply button
+     keeps them in it. Between July and December, press **Renew everyone** on
+     Readers → Subscriptions once it's done, for the next year;
+   - the subscriptions and orders inherited from NZFFA are left out of the new
+     site. The old database keeps them;
+   - the Registered group is made, with only readers who registered on or after
+     14 July 2025, are in the newsletter group, have confirmed their address,
+     and have never been a member, resigned or unsubscribed. Check that date
+     against the registrations by day it shows;
+   - page 9034 (Membership application) keeps the rules, with a link to the new
+     application form in place of the old one. Pages that link to it still work.
+     Page 9035, where the old form went afterwards, can then go;
+   - the account emails show a password only when someone else registered the
+     reader, and the emails' layout has STNZ's name as its title;
+   - nobody is added to the newsletter group.
+   Copy `locales/en.yml` here into the new site's `config/locales/` (the
    membership pages' own wording). Carry over the site's own locale texts
    from `config/locales/en.yml`
    (password_reset_instructions, dashboard.introduction, is_free_and_quick,
@@ -103,9 +120,9 @@ manager's engine has them).
    `org-contact-details`.
 7. Set `reader.layout`.
    There's one form or page for each job now (26 December 2026):
-   registration is `/become-a-member`, the account page `/account`, contact
+   registration is `/account/register`, the account page `/account`, contact
    details `/account/edit_profile`, and the email address and password
-   `/account/preferences`. The old `/membership/register`,
+   `/account/preferences`. The old `/become-a-member`, `/membership/register`,
    `/membership/details` and `/membership/update` go to them, so links in
    pages still work.
    Step 15 changes STNZ's member layout to match.
