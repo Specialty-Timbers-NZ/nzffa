@@ -82,7 +82,8 @@ manager's engine has them).
    The membership manager's migration keeps the old tables and rows and
    adds generic columns; the import then fills them and removes the old
    ones:
-   - readers: `nzffa_membership_id` → `membership_id`.
+   - readers: `nzffa_membership_id` → `membership_id`, kept but not shown
+     (`membership.own_member_numbers?` is off).
    - subscriptions and orders: step 5 leaves out what was inherited from
      NZFFA, so nothing is copied. Remove `business_size`, `belong_to_fft`,
      `membership_type` and `term`, and `annual_levy` and `account_codes`

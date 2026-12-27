@@ -67,6 +67,12 @@ membership.logo_url:
   decide: The logo for printed forms and emails.
 membership.currency:
   default: true
+membership.own_member_numbers?:
+  value: "false"
+  note: >-
+    Members go by their reader ID (Dean, 27 December 2026). The numbers that
+    came with NZFFA's readers are kept but not shown. STNZ's members don't
+    use or need them.
 membership.member_id_label:
   decide: What STNZ calls members' numbers (the inherited column is NZFFA's membership id).
 
@@ -264,6 +270,12 @@ defaults.page.child_order:
   note: The old site lists pages by position. Without this Radiant 8 lists them by publish date, and the menus change order.
 forum.name:
   decide: What STNZ calls its forum. The live site says "NZFFA Archives", from the shared old code; blank gives "Forum".
+reader.searchable_columns:
+  value: id forename surname email notes fax mobile physical_address post_line1 post_line2 region postcode contact_person phone organisation post_organisation post_city post_province post_country nickname special_cases
+  note: >-
+    What the search in Readers looks in. The live site's own list, without
+    nzffa_membership_id, which is gone and would make every search fail, and
+    xero_id.
 reader.layout:
   value: logged-in_layout
   note: As the live site has it.
