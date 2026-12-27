@@ -90,6 +90,10 @@ manager's engine has them).
      from groups.
 3. Check the groups against `groups.yml`. None of them moves.
 4. Apply `settings.yml` and `levels.yml`.
+   Then open Readers → Special cases. It lists the old codes typed on readers,
+   inherited from NZFFA, and how many readers each is on (`checks.sql` counts
+   them on the old site). STNZ decides which to keep: "Add a special case for
+   it" gives it to everyone with that code. The rest do nothing.
 5. Members and registered readers. Back up the database. Run `bin/rails runner
    cutover/members.rb` to see the counts, and show them to Dean. Then run it
    again with `APPLY=1` in front. It does everything or nothing, and sends no

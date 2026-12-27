@@ -14,6 +14,7 @@ levels:
     annual_price: 0
     current_account_code: 4-1400
     advance_account_code: 2-3350
+    waived_for_life_members: true # so a special case can make it free, if STNZ charges later
   # A level must have an account code. These are the old code's, and $0
   # orders never go to Xero. Check them with STNZ before setting a price.
 

@@ -116,17 +116,6 @@ membership.group_lists:
   note: For r:branches and the like on pages. STNZ has no branches.
 
 # --- Pricing ----------------------------------------------------------------
-membership.special_cases:
-  decide: Which of NZFFA's inherited codes (107, 101, 111, 102, 204, 900, 110) STNZ keeps, with its own names. Count them first (checks.sql).
-membership.pricing.complimentary_magazine_codes:
-  value: ""
-  note: STNZ has no magazine.
-membership.pricing.life_member_codes:
-  decide: STNZ's life member codes, if any.
-membership.pricing.main_group_levy_waived_codes:
-  value: ""
-membership.pricing.group_levies_waived_codes:
-  value: ""
 membership.surcharge_percent:
   decide: The old code charged 2.3% on every card payment. Check against STNZ's card fees and NZ surcharge law at cutover.
 membership.surcharge_account_code:
@@ -153,12 +142,6 @@ membership.features.subscription_on_details?:
 membership.after_signup_path:
   value: ""
   note: Blank takes new readers to their account page, which asks them to confirm their email address.
-membership.print_notes:
-  decide: >-
-    Notes printed on a renewal for special cases, as "code = note" lines, or
-    blank. The old print had NZFFA's notes (direct debit 204, branch and
-    NZFFA life members 101/111/107, PF Olsen 110); keep only those for the
-    codes STNZ keeps (membership.special_cases), in STNZ's wording.
 membership.marketplace_listing_path:
   value: /adverts/edit_company_listing
   note: >-
@@ -184,8 +167,6 @@ membership.magazine.member_account_code:
   value: ""
 membership.magazine.member_advance_account_code:
   value: ""
-membership.magazine.free_for_life_members?:
-  default: true
 membership.magazine.without_membership?:
   default: true
 membership.features.donations?:
