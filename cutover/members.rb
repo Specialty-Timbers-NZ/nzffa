@@ -86,7 +86,7 @@ class StnzMembers
       years = model.pluck(:created_at).compact.map(&:year).tally.sort.map { |year, count| "#{year} #{count}" }
       say "inherited #{name} left out: #{model.count}#{" (by year: #{years.join(", ")})" if years.any?}"
     end
-    [XeroOrderSync, OrderLine, Order, GroupSubscription, Subscription].each(&:delete_all)
+    [*(RadiantXero::OrderSync if defined?(RadiantXero)), OrderLine, Order, GroupSubscription, Subscription].each(&:delete_all)
   end
 
   def subscribe_members

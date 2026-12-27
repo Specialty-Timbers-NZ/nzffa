@@ -16,7 +16,7 @@ own business details were never put in the old code.
 | `groups.yml` | the reader groups the membership manager uses |
 | `members.rb` | gives current members a $0 subscription, makes the Registered group, and leaves out the subscriptions and orders inherited from NZFFA |
 | `checks.sql` | read-only checks on a copy of the old database |
-| `check_settings.rb` | checks `settings.yml` against the membership manager's list of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib cutover/check_settings.rb` |
+| `check_settings.rb` | checks `settings.yml` against the membership manager's and `radiant_xero`'s lists of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib -I path/to/radiant-xero/lib cutover/check_settings.rb` |
 | `new_look/` | the new look and the tidy-up of layouts, snippets and stylesheets, with `apply.rb`, which puts them in place |
 
 Still to come, as the port gets there: the Rails 8 site app itself (once
@@ -56,6 +56,9 @@ manager's engine has them).
   `libvips42t64` on newer Ubuntu).
 - The site's Gemfile includes `radiant_windcave` (the payment provider
   extension); `settings.yml` chooses it in `membership.payment_provider`.
+- The Gemfile includes `radiant_xero` too if STNZ is to use Xero for
+  memberships. Without it, nothing mentions Xero and orders stay on the
+  site. It can be added later.
 - Choose where uploads live (`config/storage.yml`): local disk on one
   server, or a cloud service.
 - Rails credentials (never in this repository):
@@ -194,6 +197,8 @@ manager's engine has them).
       nothing but pages 1537 and 5656, until part 5. Sign in as a group admin
       who isn't the secretary and open their group's page. `/branch_admin/`
       addresses still work and go to `/group_admin/`.
+    - In cron, with Xero, `radiant:extensions:nzffa:synchronize_xero_payments`
+      (Sundays, 7:02) becomes `radiant_xero:sync_payments`.
     - In cron, `radiant:extensions:nzffa:subscription_email_warnings` (14
       November) becomes `radiant_membership_manager:renewal_reminders:send`.
       Run `...:list` first to see who would get it. The old
@@ -329,8 +334,9 @@ manager's engine has them).
 
 ## 4. After cutover
 
-- The office signs in to Xero once from the Xero admin page.
-- Map STNZ's bank accounts for the payment sync (`Xero::PaymentMethods`).
+- With `radiant_xero`, the office signs in to Xero once from the Xero admin
+  page, and STNZ's bank accounts are mapped for the payment sync
+  (`membership.xero.payment_methods`).
 - Members sign in again: old sessions and remember-me cookies don't carry
   over.
 - Reword messages and pages that mention Gravatar (check 11).
