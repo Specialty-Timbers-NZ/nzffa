@@ -134,7 +134,9 @@ manager's engine has them).
    pages still work.
    Step 15 changes STNZ's member layout to match.
 8. The forum (gem `radiant_forum`):
-   - Copy and run its migration. The old tables and their rows stay.
+   - Copy and run its migrations. The old tables and their rows stay, and
+     old discussions keep every answer as a reply. New replies can have
+     comments.
    - Copy the old server's `shared/post_attachments` folder across and run
      `rake "radiant_forum:import_files[/path/to/post_attachments]"`. Look at
      the files it lists as missing.
@@ -143,6 +145,8 @@ manager's engine has them).
    - **To decide:** what STNZ calls its forum (`forum.name` in
      `settings.yml`). The live site says "NZFFA Archives", from the shared
      old code.
+   - Its colours are in `new_look/page-styles.css`, put in place at step 15.
+     The old forum rules are gone from `2016-style.css`.
    - New: a category with groups can email its new posts to them. It's off
      until ticked on the category's edit page. Links in the emails need
      `site.host`, and the sender is `email.address`. Before ticking any, set

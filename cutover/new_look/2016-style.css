@@ -716,54 +716,6 @@ span.intro{
 .myTable tr:nth-child(odd) {
 	background: #fffdf5;
 }
-.new_post:last-child{
-background-color: white;
-  border-width: 1px;
-  border-style: solid;
-  border-color:#CCC;
-  border-collapse: collapse;
-  padding: 0.5em;
-}
-.post:nth-child(odd){
-  background-color: #fffdf5;
-  border-width: 1px;
-  border-style: solid;
-  border-color:#CCC;
-  border-collapse: collapse;
-  padding: 0.5em 0.5em;
-  width:95%;
-  margin: 0em;
-}
-.post:nth-child(even) {
-  background-color: white;
-  border-width: 1px;
-  border-style: solid;
-  border-color:#CCC;
-  border-collapse: collapse;
-  padding: 0.5em 0.5em;
-  width:95%;
-  margin: 0em;
-}
-#content .forum_header h2 {color: #007100; margin-top: 6px; margin-bottom: 5px; padding-left:5px; padding-top:5px; font-size: 1.3em; border-bottom: none;}
-#content .forum_header h2 a { text-decoration: none; }
-#content .forum_header h2 a:link { color:#00ad00 }
-#content .forum_header h2 a:visited { color:#00ad00 }
-#content .forum_header h2 a:hover { color:#0F0 }
-#content .forum_header h2 a:active { color:#F00 }
-#content .forum {border-bottom: 1px solid #dbdbdb;}
-#content .newmessage {display:none;}
-#content .post_header h2 {color: #007100; margin-top: 4px; margin-bottom: 2px; font-size:21px; border-bottom: 0px !important; }
-#content .post_header h2 a:link {color:#007100; font-size:26px; }
-#content .post_header a:visited {color:#007100; }
-#content .post_header a:hover {color:#0F0; text-decoration: underline; }
-#content .post_header a:active {color:#00c600; }
-#content .post {
-  margin-top: 25px;
-  display: inline-block;
-}
-#content .newmessage {
-  margin-top: 25px;
-}
 a.pop{
     position:relative;
     z-index:4;
