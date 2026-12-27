@@ -195,6 +195,11 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
 #content .post blockquote > p:first-child > strong:first-child { font-weight: 400; color: var(--stnz-green-dark); }
 #content .post p.post_actions { margin: 0; }
 #content .forum :is(.context, .post_actions, .replies, .formnote, .post_attachments) { font-family: inherit; font-size: 19px; }
+#content .forum :is(.topic_tools, .best_mark, .new_mark, .reports) { font-family: inherit; font-size: 19px; }
+#content .best_answer h2 { margin: 0 0 6px; font-size: 25px; }
+#content .best_answer p { margin: 0 0 6px; line-height: 1.35; }
+#content .topic_tools a:is(:link, :visited), #content .topic_tools button { color: var(--stnz-green); text-decoration: none; }
+#content .topic_tools :is(a, button):hover { text-decoration: underline; }
 #content .post .post_actions :is(a, button) { color: var(--stnz-green); text-decoration: none; }
 #content .post .post_actions :is(a, button):hover { text-decoration: underline; }
 
@@ -242,8 +247,9 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
 #content .dashboard_module dt { color: var(--stnz-muted); }
 #content .dashboard_module address { font-style: normal; }
 #content .dashboard_module > p { line-height: 1.5; }
-#content :is(.notice, .error):has(> p) { margin: 16px 24px 16px 0; padding: 12px 20px; background: var(--stnz-tint); border: 1px solid var(--stnz-line); border-radius: var(--stnz-radius); }
+#content :is(.notice, .error):has(> p) { margin: 0; padding: 12px 34px 12px 20px; background: var(--stnz-tint); border: 1px solid var(--stnz-line); border-radius: var(--stnz-radius); }
 #content :is(.notice, .error) > p { margin: 0; }
+#content :is(.notice, .error) > a.closer { color: var(--stnz-green); font-weight: 400; text-decoration: none; }
 #content > fieldset.px3 { margin-top: 44px; }
 #content > fieldset.px3 ~ .menu-section { display: flow-root; }
 #content table:is(:has(> tbody .button_to), .px1[style="margin-top: 1em"]) { width: 100%; margin: 20px 0; border-collapse: collapse; }

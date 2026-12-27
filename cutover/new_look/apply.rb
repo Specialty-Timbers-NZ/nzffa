@@ -44,6 +44,7 @@ class NewLook
     nested_layouts
     marketplace
     account_pages
+    forum_messages
     missing_snippets
     remove
     check
@@ -162,6 +163,15 @@ class NewLook
                                 '<r:content part="register"/>' => "",
                                 %r{^<r:if_path matches="\^/\(details\|subscriptions\|update\|renew\)/\$">\n<h2>Account</h2>\n.*?</r:if_path>\n}m => ""))
     say "layout #{layout.name}: a heading on the account pages"
+  end
+
+  # The forum's layout had its messages hidden, such as the one that says a
+  # reported post will be looked at.
+  def forum_messages
+    layout = Layout.find(43)
+    layout.update!(content: edit("Layout #{layout.name}", layout.content,
+                                %r{<r:hide><r:content part="signals" */></r:hide>} => '<r:content part="signals"/>'))
+    say "layout #{layout.name}: the forum's messages show"
   end
 
   def missing_snippets
