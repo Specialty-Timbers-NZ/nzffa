@@ -18,6 +18,7 @@ own business details were never put in the old code.
 | `checks.sql` | read-only checks on a copy of the old database |
 | `check_settings.rb` | checks `settings.yml` against the membership manager's and `radiant_xero`'s lists of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib -I path/to/radiant-xero/lib cutover/check_settings.rb` |
 | `new_look/` | the new look and the tidy-up of layouts, snippets and stylesheets, with `apply.rb`, which puts them in place |
+| `search.rb` | puts the site's own search in place of Google's and the old extension's |
 
 Still to come, as the port gets there: the Rails 8 site app itself (once
 Radiant settles how sites are made, radiant/radiant#466), and the import
@@ -270,7 +271,8 @@ manager's engine has them).
       `r:ul` and the like). With both, `r:nav` is the menu, as before.
     - `radiant_direct_link`: leave `dev.host` blank until the site has a dev
       address, then set it. Unpublished pages are plain text without one, and
-      link there with one.
+      link there with one. It's called Page Finder in the admin now, and has a
+      box above the page list for finding a page.
     - Group admins can't add or change Radius tags on their pages
       (`radiant_page_reader_group_permissions`). Tags already in a page stay,
       and only an administrator or designer can change them. Move what a
@@ -282,11 +284,11 @@ manager's engine has them).
     - `r:cache` is in the layouts `main` and `fft_main`, so the site needs
       `radiant_fragment_cacher`. If it runs as more than one process, its
       cache store must be one they share.
-    - Two SearchPage pages (2145, 2146) and a ReaderPage (9029) have types
-      with no Rails 8 version. With Radiant's fix for uninstalled types they
-      show as ordinary pages. Without it the page tree and unknown addresses
-      fail, so check the fix is in first. `r:search` is on them, and on pages
-      1816 and 2921, and shows an error until it's taken out.
+    - A ReaderPage (9029) has a type with no Rails 8 version. With Radiant's
+      fix for uninstalled types it shows as an ordinary page. Without it the
+      page tree and unknown addresses fail, so check the fix is in first.
+    - The two SearchPage pages (2145, 2146) and `r:search`, on them and on pages
+      1816 and 2921, need `radiant_search`, which step 16 sets up.
     - `r:find id="..."` no longer shows drafts. Page 8674, the poplar trials'
       front page, was one, and pages 8679, 8680 and 8699 take their heading
       and menu from it. It's published on the live site since 23 December
@@ -314,8 +316,8 @@ manager's engine has them).
     - Names of layouts and snippets differ in case ("FFT_main", "fft_main").
       That works on MySQL and MariaDB, but not on SQLite or PostgreSQL.
 15. The new look, agreed with Dean on a copy of the site, 26 December 2026. It
-    changes the new site's database only. Do it before step 16, which edits the
-    same layouts and snippets.
+    changes the new site's database only. Do it before steps 16 and 17, which
+    edit the same layouts and snippets.
     - It gives Headlines a tab under the green bar, open on the home page and
       closed elsewhere. Lists of links and the marketplace's choices become
       tiles, and adverts, forms and boxes get new styles. It also takes out
@@ -342,11 +344,35 @@ manager's engine has them).
       group's members and messages. They were tried with a made-up member, but
       not with a subscription, an invoice, or topics in the forum.
     - The samples on the trial copy (a company and its adverts) aren't part of it.
-16. Tags under their old names. They still work, so this can wait until the site
+16. The site's own search, `radiant_search`, in place of Google's and the old
+    `radiant-search-extension`. Tried on a copy of the site, 30 December 2026.
+    It changes the new site's database only.
+    - Copy and run its migration. The old gem goes.
+    - Back up the database. Run `bin/rails runner cutover/search.rb` to see what
+      it would do, then again with `APPLY=1` in front to do it. It does
+      everything or nothing, and gets every page's words ready to search.
+    - It puts the site's own box where Google's is: in the layout `main`, and for
+      the technical reports on pages 5902, 5799 and 5904. Those three search only
+      the technical reports.
+    - The newsletter search (page 2921) kept to `/participate/...`, an address the
+      newsletters have moved from. It now keeps to the address page 2921 has, and
+      its old results page (2146) becomes a draft.
+    - The search of blogs on page 1816 is inside `r:hide`, so it isn't shown. Leave
+      it, or take it out by hand.
+    - Check Admin Help's group (1825) came across: signed out, `/admin-help/` and
+      the pages below it should ask for a sign-in, and a search shouldn't find
+      them.
+    - If pages are brought in afterwards, run `bin/rails radiant_search:fill`.
+    - Try a search signed out, then signed in as a member, on a computer and a
+      phone. Try the box on the newsletters and on the technical reports.
+    - Once the new site has settled, delete the two searches in Google's
+      Programmable Search Engine.
+17. Tags under their old names. They still work, so this can wait until the site
     has settled, but do it before a Radiant release drops them. Check 17
     lists where they are.
     On STNZ's pages, 24 December 2026:
-    - Counted before step 15, which removes some of these layouts and snippets.
+    - Counted before step 15, which removes some of these layouts and snippets,
+      and step 16, which replaces pages 2145 and 2146's text.
     - `r:url`, 669 uses: on 162 pages, 16 of them drafts; in the layouts `main` and
       `fft_main`; and in the snippets `adverts-menu`, `breadcrumbz`,
       `corresponding-tg`, `cssmenu`, `cssmenu2`, `cssmenu_nzffa` and
@@ -418,6 +444,7 @@ or copied from.
   link, conference setup, levies and fees in Settings, the Xero page, renewal
   reminders, CKEditor 5, and tags (Available Tags in the page editor).
 - **Pictures** show the old admin screens, so they need taking again.
-- **Leave out** what's gone, such as `r:search` and the old rake tasks' names.
+- **Leave out** what's gone, such as the old rake tasks' names. The search tags
+  are in `radiant_search`'s manual.
 - Links to a help page break if its address changes: keep the address, or
   redirect it.

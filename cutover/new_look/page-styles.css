@@ -275,3 +275,18 @@ body:not(:has(#see-also)) #headlines-menu ~ #site-wrapper { padding-top: 16px; }
   #content table:has(> tbody .button_to) td:nth-child(n+5) { display: inline-block; vertical-align: middle; margin: 8px 14px 0 0; }
   #content table.px1[style="margin-top: 1em"] { display: block; overflow-x: auto; }
 }
+
+/* The site's search: the box in the black, and what it finds (cutover/search.rb) */
+#banner .site-search { margin: 0 0 6px; text-align: right; }
+#banner .site-search p { display: flex; justify-content: flex-end; margin: 0; }
+#banner .site-search input { box-sizing: border-box; height: 38px; margin: 0; font: 400 18px/1.2 'Josefin Sans', Arial, sans-serif; border: 1px solid var(--stnz-green); }
+#banner .site-search input[type=text] { width: 12em; min-width: 0; padding: 4px 10px 0; color: var(--stnz-text); background: #fff; border-radius: 6px 0 0 6px; }
+#banner .site-search input[type=submit] { padding: 4px 14px 0; color: #fff; background: var(--stnz-green); border-radius: 0 6px 6px 0; cursor: pointer; }
+#banner .site-search input:focus-visible { outline: 3px solid #a5d3a2; outline-offset: 0; }
+#content .search-results { margin: 0; padding: 0; list-style: none; }
+#content .search-results > li { margin: 0 0 22px; padding: 0; background: none; border: 0; }
+#content .search-results h4 { margin: 0 0 4px; }
+#content .search-results .highlight { padding: 0 3px; font-weight: 400; color: var(--stnz-green-dark); background: #e3f0e1; border-radius: 3px; }
+#content .search_pages { margin: 24px 0; }
+#content .search_pages > * { display: inline-block; padding: 4px 10px; }
+#content .search_pages .current { color: #fff; background: var(--stnz-green); border-radius: 6px; }
