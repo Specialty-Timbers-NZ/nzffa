@@ -19,6 +19,7 @@ own business details were never put in the old code.
 | `check_settings.rb` | checks `settings.yml` against the membership manager's and `radiant_xero`'s lists of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib -I path/to/radiant-xero/lib cutover/check_settings.rb` |
 | `new_look/` | the new look and the tidy-up of layouts, snippets and stylesheets, with `apply.rb`, which puts them in place |
 | `search.rb` | puts the site's own search in place of Google's and the old extension's |
+| `radius_tags.rb` | takes out the plain `<span>`s and `<!-- -->` that kept CKEditor 4 from changing Radius tags |
 
 Still to come, as the port gets there: the Rails 8 site app itself (once
 Radiant settles how sites are made, radiant/radiant#466), and the import
@@ -373,7 +374,21 @@ manager's engine has them).
       phone. Try the box on the newsletters and on the technical reports.
     - Once the new site has settled, delete the two searches in Google's
       Programmable Search Engine.
-17. Tags under their old names. They still work, so this can wait until the site
+17. Spans and comments round Radius tags. They kept CKEditor 4 from changing the
+    tags, and CKEditor 5 doesn't need them. Do this before anybody edits pages
+    on the new site, and after steps 15 and 16.
+    - Back up the database. Run `bin/rails runner cutover/radius_tags.rb` to see
+      what it would do, then again with `APPLY=1` in front to do it. It does
+      everything or nothing, and only on pages: not layouts or snippets.
+    - It leaves a comment that hides more than an opening or closing tag, and
+      lists it.
+    - Tried on a copy, 31 December 2026: 453 spans and 202 comments on 184 pages.
+      Every page was compared before and after, and visitors see the same but on
+      two: page 9014 loses a stray `-->`, and the test page 3864 shows an error
+      that a comment hid.
+    - The comment on page 5937 stays. It shows editors how to put a span round a
+      tag, which they needn't do now.
+18. Tags under their old names. They still work, so this can wait until the site
     has settled, but do it before a Radiant release drops them. Check 17
     lists where they are.
     On STNZ's pages, 24 December 2026:
@@ -452,7 +467,8 @@ or copied from.
   - Newsletters: 2854 Creating a new newsletter, 2855 Sending newsletter,
     2852 Publishing branch newsletters, 4003 Newsletter and those below it.
   - Pages and tags: 2834 HTML and useful code, 2366 Radius tags and those
-    below it, 3136 Using CK editor, 3137 CK editor and images.
+    below it, 3136 Using CK editor, 3137 CK editor and images. Leave out
+    putting a span or a comment round a tag, as on 5937: it isn't needed.
   - Conference: 2862, 2863, 5655, 5656 and 2944.
 - **Decide whether STNZ needs them:** many were written for NZFFA (branches,
   action groups, the levy, the Tree Grower) and came with its site. So did the
