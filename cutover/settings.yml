@@ -259,6 +259,17 @@ conference.receipt_label_flight_pickup:
 defaults.page.child_order:
   value: position
   note: The old site lists pages by position. Without this Radiant 8 lists them by publish date, and the menus change order.
+assets.create_image_thumbnails?:
+  value: "true"
+  note: >-
+    The live site has it off (Dean, 1 January 2027). New pictures go into
+    pages at up to 700 pixels instead of full size, and the asset list shows
+    pictures instead of icons. Pages keep the pictures they have.
+assets.max_asset_size:
+  value: "10"
+  note: >-
+    In MB, for each file (Dean, 1 January 2027). The live site has 40000.
+    It's for new uploads; older files that are bigger still come across.
 forum.name:
   decide: What STNZ calls its forum. The live site says "NZFFA Archives", from the shared old code; blank gives "Forum".
 reader.searchable_columns:
