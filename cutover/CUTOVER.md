@@ -90,9 +90,7 @@ manager's engine has them).
   - `active_record_encryption:` keys for the Xero tokens
     (`bin/rails db:encryption:init`)
 
-- Copy the old server's asset files. `paperclip.path` puts them in
-  `public/system/assets`, which Capistrano normally links to
-  `shared/system`; also check `shared/public/assets`.
+- Copy the old server's asset files, for step 9.
 
 ## 3. Cutover
 
@@ -204,8 +202,23 @@ manager's engine has them).
      server's folder.
    - Leave out the site's own `forums/show.html.haml`: the gem now shows a
      category's description that way itself.
-9. Limited files (gem `radiant_downloads`, after the assets and reader gems).
-   The old site's downloads become assets:
+9. Assets and limited files. First the pictures and files in Assets (gem
+   `radiant_clipped`), after the import (step 2), as it goes by the `assets`
+   table:
+   - Copy the old server's asset files to a private place, not the new
+     site's `public`, keeping the folders `system/assets/<number>/original`.
+     The old `paperclip.path` setting says where they are: normally
+     `public/system/assets`, which Capistrano links to `shared/system`. Also
+     check `shared/public/assets`.
+   - Copy and run the gem's migrations, then run
+     `rake "radiant_clipped:import_files[/path/to/copy]"`, naming the folder
+     that has `system` in it. It only reads the copy, and can be run again.
+   - Look at the files it lists as missing, and open some pages with pictures.
+     Files keep their addresses, so links in pages and emails still work.
+   - Keep the copy until the new site has been checked and backed up.
+
+   Then limited files (gem `radiant_downloads`, after the assets and reader
+   gems). The old site's downloads become assets:
    - Count the rows of the old `downloads` table. If there are none, just
      copy and run the gem's migration.
    - Otherwise keep that table, and the `permissions` rows whose
