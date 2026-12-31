@@ -155,10 +155,20 @@ membership.help_path:
 membership.subscription_form_path:
   value: ""
   note: STNZ's registration page had no printable form.
+membership.address_needed:
+  decide: >-
+    Must every member give a postal address (always), such as because
+    STNZ's rules need one? Otherwise magazine: STNZ has no magazine, so
+    nobody has to.
 membership.features.magazine?:
   value: "false"
 membership.magazine.name:
   default: true
+membership.magazine.format:
+  default: true
+membership.magazine_group_id:
+  value: ""
+  note: Only for an electronic magazine.
 membership.magazine.member_pricing:
   default: true
 membership.magazine.member_price:
