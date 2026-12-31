@@ -300,3 +300,8 @@ reader.default_country:
 reader.show_nicknames?:
   default: true
   note: Off, so the forms don't ask for a nickname. The old membership forms didn't.
+ck_editor.table_styles:
+  value: "px1, px1 floating right = px1 floatbox, px2, px4, myTable"
+  note: >-
+    The classes the editor's table style menu offers, from this site's
+    stylesheet (Dean, 1 January 2027). floatbox is only used with px1.
