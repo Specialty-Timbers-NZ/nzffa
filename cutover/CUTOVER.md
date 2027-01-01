@@ -20,6 +20,7 @@ own business details were never put in the old code.
 | `new_look/` | the new look and the tidy-up of layouts, snippets and stylesheets, with `apply.rb`, which puts them in place |
 | `search.rb` | puts the site's own search in place of Google's and the old extension's |
 | `radius_tags.rb` | takes out the plain `<span>`s and `<!-- -->` that kept CKEditor 4 from changing Radius tags |
+| `own_links.rb` | lists links and pictures that have the site's own full address, to shorten; it changes nothing |
 
 Still to come, as the port gets there: the Rails 8 site app itself (once
 Radiant settles how sites are made, radiant/radiant#466), and the import
@@ -438,6 +439,21 @@ manager's engine has them).
     - `r:navigation` with `urls` needs Radiant's fix for it (radiant/radiant#515).
     - `lib/tasks/pests.rake`, which imported the pest pages in 2009, uses
       `Page.find_by_url`, which fails on Rails 8. Leave it out of the new site.
+
+19. Links with the site's own full address, such as `https://www.specialtytimbers.nz/adverts/`.
+    They're better as `/adverts/`, which still works if the site moves to another
+    address. They work as they are, so this can wait until the site has settled.
+    - Run `bin/rails runner cutover/own_links.rb`. It lists them by page, snippet
+      and layout, newsletters apart. It changes nothing.
+    - On STNZ's pages, 1 January 2027: 8 on 6 pages, 15 in 5 newsletters or their
+      template, and none in snippets or layouts.
+    - Shorten those in pages: click the link in the editor, open its form and
+      press Update, and the editor takes the address off. Change a picture's, or
+      a link in a page that isn't in CKEditor, in its code. Files and forum
+      topics keep their addresses in the move, so links to them can be shortened
+      too.
+    - Leave the full address in a newsletter that's still emailed from its page,
+      as a short link leads nowhere in an email.
 
 ## 4. After cutover
 
