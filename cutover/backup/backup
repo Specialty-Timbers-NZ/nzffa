@@ -1,0 +1,181 @@
+#!/bin/bash
+# Downloads a backup of the website to this Mac: the database, the settings
+# and keys, and the uploaded files. It only reads from the server.
+#
+#   ./backup                 uses backup.conf beside this file
+#   ./backup other.conf
+#
+# README.md explains it. Works with the bash that comes with macOS (3.2).
+set -u -o pipefail
+umask 077
+
+HERE=$(cd "$(dirname "$0")" && pwd)
+CONF=${1:-$HERE/backup.conf}
+
+say()  { printf '%s\n' "$*"; }
+stop() { printf '\nNOT BACKED UP: %s\n' "$*" >&2; exit 1; }
+warnings=0
+warn() { printf '\nCHECK THIS: %s\n' "$*" >&2; warnings=$((warnings + 1)); }
+
+[ -f "$CONF" ] || stop "there's no $CONF. Copy backup.conf.example to backup.conf and fill it in."
+
+SERVER='' DATABASE='' DATABASE_LOGIN='' UPLOADS='' FOLDER=''
+SETTINGS=()
+KEEP_LATEST=8 KEEP_MONTHS=12 ALLOW_UNENCRYPTED=no
+. "$CONF" || stop "$CONF can't be read."
+
+for name in SERVER DATABASE DATABASE_LOGIN UPLOADS FOLDER; do
+  [ -n "${!name}" ] || stop "$name isn't filled in, in $CONF."
+done
+[ "${#SETTINGS[@]}" -gt 0 ] || stop "SETTINGS isn't filled in, in $CONF."
+for path in "$DATABASE_LOGIN" "$UPLOADS" "$FOLDER" "${SETTINGS[@]}"; do
+  case $path in /*) ;; *) stop "$path, in $CONF, has to be a full path, starting with /." ;; esac
+done
+case "$KEEP_LATEST$KEEP_MONTHS" in *[!0-9]*) stop "KEEP_LATEST and KEEP_MONTHS have to be numbers." ;; esac
+[ "$KEEP_LATEST" -ge 1 ] || stop "KEEP_LATEST has to be at least 1."
+
+# --- This Mac --------------------------------------------------------------
+
+mkdir -p "$FOLDER" || stop "$FOLDER can't be made. Is the drive plugged in?"
+chmod 700 "$FOLDER"
+
+encrypted() {
+  local disk
+  disk=$(df -P "$FOLDER" | awk 'NR==2 {print $1}')
+  diskutil info "$disk" 2>/dev/null | grep -Eq '^ *(FileVault|Encrypted): *Yes' && return
+  # An encrypted disk image, which diskutil doesn't know is encrypted.
+  hdiutil info 2>/dev/null | awk -v disk="$disk" '
+    /^image-encrypted/ { secret = tolower($3) == "true" }
+    $1 == disk && secret { found = 1 }
+    END { exit !found }'
+}
+if [ "$ALLOW_UNENCRYPTED" != yes ] && ! encrypted; then
+  stop "the disk that holds $FOLDER isn't encrypted, and the backup has members' details in it. Turn on FileVault in System Settings > Privacy & Security, or use an encrypted drive or disk image."
+fi
+
+# One backup at a time.
+LOCK=$FOLDER/.running
+if ! mkdir "$LOCK" 2>/dev/null; then
+  other=$(cat "$LOCK/pid" 2>/dev/null)
+  if [ -n "$other" ] && kill -0 "$other" 2>/dev/null; then
+    stop "another backup is running."
+  fi
+fi
+echo $$ > "$LOCK/pid"
+WORK=$(mktemp -d /tmp/backup.XXXXXX) || stop "no temporary folder."
+
+# One connection for everything, so a passphrase is asked for once.
+SSH=${SSH_PROGRAM:-ssh}
+SHARE="-o ControlMaster=auto -o ControlPath=$WORK/ssh -o ControlPersist=60 -o ServerAliveInterval=30"
+on_server() { $SSH $SHARE "$SERVER" "$@"; }
+
+finish() {
+  $SSH -o ControlPath="$WORK/ssh" -O exit "$SERVER" >/dev/null 2>&1
+  rm -rf "${WORK:?}"
+  rm -f "${LOCK:?}/pid"; rmdir "$LOCK" 2>/dev/null
+}
+trap finish EXIT
+trap 'stop "it was interrupted. Run it again to carry on."' INT TERM
+
+# --- The server ------------------------------------------------------------
+
+quoted() { printf '%q ' "$@"; }
+
+say "Connecting to $SERVER"
+missing=$(on_server "for f in $(quoted "$DATABASE_LOGIN" "$UPLOADS" "${SETTINGS[@]}"); do [ -r \"\$f\" ] || echo \"\$f\"; done") \
+  || stop "couldn't connect to $SERVER."
+[ -z "$missing" ] || stop "these aren't on the server, or can't be read by this login:
+$missing"
+
+LAST=$(ls "$FOLDER" | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{6}$' | tail -1)
+NOW=$(date +%Y-%m-%d-%H%M%S)
+# A backup that stops part way stays here, and the next run carries on with it.
+NEW=$FOLDER/unfinished
+mkdir -p "$NEW/uploads"
+
+say "Copying the database"
+# --single-transaction copies the database as it was at one moment, without
+# holding up the site. set-gtid-purged is MySQL's, not MariaDB's.
+on_server "
+  gtid=
+  mysqldump --help 2>/dev/null | grep -q set-gtid-purged && gtid=--set-gtid-purged=OFF
+  mysqldump --defaults-extra-file=$(quoted "$DATABASE_LOGIN") \$gtid \
+    --single-transaction --quick --no-tablespaces --routines --triggers \
+    --hex-blob --default-character-set=utf8mb4 $(quoted "$DATABASE") | gzip" \
+  > "$NEW/database.sql.gz" || stop "the database couldn't be copied."
+gzip -t "$NEW/database.sql.gz" 2>/dev/null || stop "the copy of the database is damaged."
+# mysqldump writes this last, and only if nothing went wrong.
+gzip -dc "$NEW/database.sql.gz" | tail -c 200 | grep -q 'Dump completed' \
+  || stop "the database wasn't copied, or only partly. The server's own message is above, if it gave one."
+tables=$(gzip -dc "$NEW/database.sql.gz" | grep -c '^CREATE TABLE')
+[ "$tables" -gt 0 ] || stop "the database has no tables. Is DATABASE right?"
+
+say "Copying the settings and keys"
+relative=()
+for path in "${SETTINGS[@]}"; do relative+=("${path#/}"); done
+on_server "tar -C / -czf - $(quoted "${relative[@]}")" > "$NEW/settings.tar.gz" \
+  || stop "the settings couldn't be copied."
+tar -tzf "$NEW/settings.tar.gz" >/dev/null 2>&1 || stop "the copy of the settings is damaged."
+
+say "Copying the uploaded files (the first time takes longest)"
+there=$(on_server "find $(quoted "$UPLOADS") -type f | wc -l" | tr -d ' ')
+# Files the last backup already has are shared with it, so they take no room.
+link=()
+[ -n "$LAST" ] && link=(--link-dest="$FOLDER/$LAST/uploads")
+rsync -a --delete -e "$SSH $SHARE" ${link[@]+"${link[@]}"} \
+  "$SERVER:$(quoted "$UPLOADS" | sed 's/ $//')/" "$NEW/uploads/" \
+  || stop "the uploaded files weren't all copied. Run it again to carry on."
+here=$(find "$NEW/uploads" -type f | wc -l | tr -d ' ')
+[ "$here" -ge "$there" ] || warn "the server had $there uploaded files and $here were copied. If nobody was deleting files, run it again."
+
+# --- Is it like the last one? ----------------------------------------------
+
+size() { wc -c < "$1" | tr -d ' '; }
+if [ -n "$LAST" ]; then
+  before=$(size "$FOLDER/$LAST/database.sql.gz")
+  [ $(($(size "$NEW/database.sql.gz") * 2)) -ge "$before" ] \
+    || warn "the database is less than half the size it was in the last backup ($LAST)."
+  before=$(find "$FOLDER/$LAST/uploads" -type f | wc -l | tr -d ' ')
+  [ $((here * 2)) -ge "$before" ] \
+    || warn "there were $before uploaded files in the last backup ($LAST), and $here in this one."
+fi
+
+(cd "$NEW" && shasum -a 256 database.sql.gz settings.tar.gz > checksums.txt) || stop "the checksums couldn't be written."
+{
+  echo "Made:           $(date '+%-d %B %Y, %H:%M')"
+  echo "From:           $SERVER, database $DATABASE"
+  echo "Tables:         $tables"
+  echo "Uploaded files: $here"
+} > "$NEW/about.txt" || stop "the backup's notes couldn't be written."
+
+mv "$NEW" "$FOLDER/$NOW" || stop "the finished backup couldn't be named."
+
+say
+say "BACKED UP to $FOLDER/$NOW"
+cat "$FOLDER/$NOW/about.txt"
+[ "$warnings" -eq 0 ] || say "Read the lines above that say CHECK THIS."
+
+# --- Old backups -----------------------------------------------------------
+
+# Keeps the newest KEEP_LATEST, and the newest of each of the last
+# KEEP_MONTHS months that have one. Asks before deleting, and never offers to
+# after a warning, as an older backup may then be the better one.
+[ "$warnings" -eq 0 ] || exit 0
+old=$(ls "$FOLDER" | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{6}$' | sort -r |
+  awk -v latest="$KEEP_LATEST" -v months="$KEEP_MONTHS" '
+    { month = substr($0, 1, 7); first = !(month in seen)
+      if (first) { seen[month] = 1; count++ }
+      if (NR > latest && !(first && count <= months)) print }')
+[ -n "$old" ] || exit 0
+say
+say "These backups are older than you need to keep:"
+say "$old"
+[ -t 0 ] || [ "${ASK_ANYWAY:-}" = yes ] || { say "They've been left. Run it in Terminal to be asked about them."; exit 0; }
+printf 'Delete them? This can'\''t be undone. Type yes to delete: '
+read -r answer
+if [ "$answer" = yes ]; then
+  for name in $old; do rm -rf "${FOLDER:?}/${name:?}" || warn "$name couldn't be deleted."; done
+  say "Deleted."
+else
+  say "Kept."
+fi

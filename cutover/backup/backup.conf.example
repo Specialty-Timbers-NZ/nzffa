@@ -1,0 +1,28 @@
+# Copy this file to backup.conf and fill it in. Never put backup.conf in the
+# repository. There are no passwords in it: the database's stays on the server.
+
+# The login and address you use for the server, as in "ssh login@address".
+SERVER=
+
+# The website's database, and a file on the server that holds the login for it
+# (see README.md).
+DATABASE=
+DATABASE_LOGIN=/home/LOGIN/.backup.cnf
+
+# Where the website keeps uploaded files: the folder in config/storage.yml.
+UPLOADS=/PATH/TO/SITE/storage
+
+# The files that aren't on GitHub. Without the keys, a restored site can't read
+# two-step login codes or the Windcave and Xero logins.
+SETTINGS=(
+  /PATH/TO/SITE/config/master.key
+  /PATH/TO/SITE/config/credentials.yml.enc
+  /PATH/TO/SITE/config/database.yml
+)
+
+# Where backups go on this Mac. The disk has to be encrypted.
+FOLDER="$HOME/Backups/Specialty Timbers"
+
+# Keep the newest 8, and one for each of the last 12 months.
+KEEP_LATEST=8
+KEEP_MONTHS=12

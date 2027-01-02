@@ -1,0 +1,79 @@
+#!/bin/bash
+# Checks a backup, or puts it back. It never writes over a database that has
+# tables in it, or a folder that has files in it. README.md explains it.
+set -u -o pipefail
+umask 077
+
+usage() {
+  cat >&2 <<'HELP'
+  ./restore check    BACKUP                    is the backup whole?
+  ./restore database BACKUP LOGIN_FILE NAME    load the database into NAME, which must be empty
+  ./restore uploads  BACKUP FOLDER             put the uploaded files in FOLDER, which must be empty
+  ./restore settings BACKUP FOLDER             put the settings and keys in FOLDER, which must be empty
+HELP
+  exit 1
+}
+stop() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
+
+[ $# -ge 2 ] || usage
+what=$1 BACKUP=${2%/}
+[ -f "$BACKUP/checksums.txt" ] && [ -d "$BACKUP/uploads" ] || stop "$BACKUP isn't a finished backup."
+
+check() {
+  (cd "$BACKUP" && shasum -a 256 -c checksums.txt) || stop "the backup has been damaged or changed since it was made."
+  local said found
+  said=$(sed -n 's/^Uploaded files: *//p' "$BACKUP/about.txt")
+  found=$(find "$BACKUP/uploads" -type f | wc -l | tr -d ' ')
+  [ "$said" = "$found" ] || stop "the backup was made with $said uploaded files, and has $found now."
+}
+
+empty_folder() {
+  mkdir -p "$1" || stop "$1 can't be made."
+  [ -z "$(ls -A "$1")" ] || stop "$1 has files in it. Choose an empty folder."
+}
+
+case $what in
+check)
+  [ $# -eq 2 ] || usage
+  check
+  cat "$BACKUP/about.txt"
+  echo "The backup is whole."
+  ;;
+database)
+  [ $# -eq 4 ] || usage
+  login=$3 name=$4
+  case $name in *[!A-Za-z0-9_]*|'') stop "a database's name can only have letters, numbers and _." ;; esac
+  [ -r "$login" ] || stop "$login can't be read."
+  check
+  has=$(mysql --defaults-extra-file="$login" -N -e \
+    "SELECT COUNT(*) FROM information_schema.schemata s LEFT JOIN information_schema.tables t ON t.table_schema = s.schema_name WHERE s.schema_name = '$name' AND t.table_name IS NOT NULL
+     UNION ALL SELECT COUNT(*) FROM information_schema.schemata WHERE schema_name = '$name'" ) \
+    || stop "couldn't connect to the database server."
+  set -- $has
+  [ "$2" = 1 ] || stop "there's no database called $name. Make it first:
+  CREATE DATABASE $name CHARACTER SET utf8mb4;"
+  [ "$1" = 0 ] || stop "$name has $1 tables in it. Choose an empty database."
+  gzip -dc "$BACKUP/database.sql.gz" | mysql --defaults-extra-file="$login" --default-character-set=utf8mb4 "$name" \
+    || stop "the database wasn't fully loaded. Start again with another empty database."
+  found=$(mysql --defaults-extra-file="$login" -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = '$name' AND table_type = 'BASE TABLE'")
+  said=$(sed -n 's/^Tables: *//p' "$BACKUP/about.txt")
+  [ "$said" = "$found" ] || stop "the backup has $said tables, and $found were loaded."
+  echo "Loaded $found tables into $name."
+  ;;
+uploads)
+  [ $# -eq 3 ] || usage
+  check
+  empty_folder "$3"
+  cp -Rp "$BACKUP/uploads/." "$3/" || stop "the files weren't all copied."
+  echo "Put $(find "$3" -type f | wc -l | tr -d ' ') files in $3."
+  ;;
+settings)
+  [ $# -eq 3 ] || usage
+  check
+  empty_folder "$3"
+  tar -C "$3" -xzf "$BACKUP/settings.tar.gz" || stop "the settings weren't all copied."
+  echo "Put these in $3:"
+  (cd "$3" && find . -type f)
+  ;;
+*) usage ;;
+esac

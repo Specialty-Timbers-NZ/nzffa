@@ -20,6 +20,7 @@ own business details were never put in the old code.
 | `new_look/` | the new look and the tidy-up of layouts, snippets and stylesheets, with `apply.rb`, which puts them in place |
 | `search.rb` | puts the site's own search in place of Google's and the old extension's |
 | `radius_tags.rb` | takes out the plain `<span>`s and `<!-- -->` that kept CKEditor 4 from changing Radius tags |
+| `backup/` | downloads a weekly backup of the new site, and puts one back; see its README |
 | `own_links.rb` | lists links and pictures that have the site's own full address, to shorten; it changes nothing |
 
 Still to come, as the port gets there: the Rails 8 site app itself (once
@@ -92,6 +93,10 @@ manager's engine has them).
     (`bin/rails db:encryption:init`)
 
 - Copy the old server's asset files, for step 9.
+- **Backups.** Before the site goes live:
+  - Turn on SiteHost's daily backups of the new server.
+  - Set up `backup/` (its README has the steps), make a backup, and restore it
+    once into an empty database and folder.
 
 ## 3. Cutover
 
